@@ -155,7 +155,7 @@
       pb.replaceChildren();
       pb.style.display = 'none';
     } else {
-      pb.innerHTML = `<strong class="pm-price">€${p.price}</strong>`;
+      pb.innerHTML = getProductPriceMarkup(p, 'pm-price');
       pb.style.display = 'flex';
     }
 

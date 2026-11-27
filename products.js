@@ -405,6 +405,26 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
     ],
   },
 
+  'open-wings': {
+    id: 'open-wings', name: 'Open wings', subtitle: 'Wall art collection',
+    category: ['wallart'], status: 'available', wholesaleAvailable: true,
+    price: 48, fragile: true,
+    dims: { w: 19, h: 35, d: 3 },
+    dimsCompact: { w: 19, h: 19, d: 2 },
+    flatPackable: true,
+    weight: 0.5, productionCost: 3, hoursWorked: 4, packingEfficiency: 0.85,
+    materials: 'Ceramic, glazes, acrylic painting and textile details',
+    certificate: 'CH-CER-2026-014',
+    description: `A little burst of colour, movement and texture. ✨
+
+This new wall piece brings together a vibrant palette of pinks, purples and blues, golden details and textile elements, with a bird spreading its wings at its centre.
+
+The background is crafted in textured clay with grog (chamotte), contrasting with the smooth, carefully shaped clay of the bird. A combination of materials and finishes that gives the piece its own character.
+
+Inspired by the richness of Mexican aesthetics, this piece balances bold colours and expressive details with an elegant, sophisticated presence.`,
+    images: ['images/openWings-01.png', 'images/openWings-02.png', 'images/openWings-03.png'],
+  },
+
   // ─── CUADROS ───────────────────────────────────────────────────
 
   thewalk: {
@@ -734,6 +754,22 @@ const PRICE_OVERRIDES = {
   bird: 36,
 };
 
+const BLACK_FRIDAY_DISCOUNTS = {
+  bird: 5,
+  carnival: 5,
+  traveler: 5,
+  gibran: 5,
+  trina: 5,
+  'night-owl': 5,
+  'the-eye': 5,
+  flyingpendant: 5,
+  catpendant: 5,
+  ariadna: 10,
+};
+
+const BLACK_FRIDAY_CART_DISCOUNT_PERCENT = 5;
+const BLACK_FRIDAY_CART_THRESHOLD_CENTS = 6000;
+
 Object.values(PRODUCTS).forEach(product => {
   if (product.price != null) {
     product.price -= 10;
@@ -768,6 +804,71 @@ function isPainting(product) {
     (product.category || []).some(c => PAINTING_CATEGORIES.includes(c));
 }
 
+Object.values(PRODUCTS).forEach(product => {
+  if (product.price == null) return;
+
+  const discountPercent = BLACK_FRIDAY_DISCOUNTS[product.id] ??
+    (product.status === 'available' && isPainting(product) && product.price > 200 ? 10 : 0);
+  if (discountPercent === 0) return;
+
+  product.originalPrice = product.price;
+  product.discountPercent = discountPercent;
+  product.price = Math.round(product.price * (100 - discountPercent)) / 100;
+});
+
+function formatProductPrice(price) {
+  const roundedPrice = Math.round(price * 100) / 100;
+  return Number.isInteger(roundedPrice) ? String(roundedPrice) : roundedPrice.toFixed(2);
+}
+
+function getCartSubtotalCents(products) {
+  return products.reduce((sum, product) => sum + Math.round(product.price * 100), 0);
+}
+
+function getCartDiscountCents(products) {
+  const subtotalCents = getCartSubtotalCents(products);
+  return subtotalCents > BLACK_FRIDAY_CART_THRESHOLD_CENTS
+    ? Math.round(subtotalCents * BLACK_FRIDAY_CART_DISCOUNT_PERCENT / 100)
+    : 0;
+}
+
+function getCartDiscountedLineAmountsCents(products) {
+  const subtotalCents = getCartSubtotalCents(products);
+  const discountCents = getCartDiscountCents(products);
+  const lines = products.map((product, index) => {
+    const priceCents = Math.round(product.price * 100);
+    const exactDiscountCents = subtotalCents > 0 ? priceCents * discountCents / subtotalCents : 0;
+    const lineDiscountCents = Math.floor(exactDiscountCents);
+    return {
+      index,
+      lineDiscountCents,
+      discountRemainder: exactDiscountCents - lineDiscountCents,
+      amountCents: priceCents - lineDiscountCents,
+    };
+  });
+
+  let remainingDiscountCents = discountCents -
+    lines.reduce((sum, line) => sum + line.lineDiscountCents, 0);
+  lines
+    .slice()
+    .sort((a, b) => b.discountRemainder - a.discountRemainder || a.index - b.index)
+    .slice(0, remainingDiscountCents)
+    .forEach(line => { line.amountCents -= 1; });
+
+  return lines.map(line => line.amountCents);
+}
+
+function getProductPriceMarkup(product, regularPriceClass = '') {
+  if (product.price == null) return '';
+
+  if (product.originalPrice != null && product.discountPercent > 0) {
+    return `<span class="price-original">€${formatProductPrice(product.originalPrice)}</span><strong class="price-sale">€${formatProductPrice(product.price)}</strong><span class="price-badge">−${product.discountPercent}%</span>`;
+  }
+
+  const classAttribute = regularPriceClass ? ` class="${regularPriceClass}"` : '';
+  return `<strong${classAttribute}>€${formatProductPrice(product.price)}</strong>`;
+}
+
 function getSortedProductOrder() {
   const ids = Object.keys(PRODUCTS).filter(id => PRODUCTS[id].status === 'available');
 
@@ -786,4 +887,13 @@ function getSortedProductOrder() {
   const soldIds = Object.keys(PRODUCTS).filter(id => PRODUCTS[id].status === 'sold');
 
   return [...sculptures, ...paintings, ...soldIds];
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    PRODUCTS,
+    getCartDiscountCents,
+    getCartDiscountedLineAmountsCents,
+    getCartSubtotalCents,
+  };
 }

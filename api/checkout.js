@@ -6,6 +6,11 @@
 //   Settings → Environment Variables → add STRIPE_SECRET_KEY = sk_live_xxxx (or sk_test_ for testing)
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const {
+  PRODUCTS,
+  getCartDiscountCents,
+  getCartDiscountedLineAmountsCents,
+} = require('../products');
 
 const BASE_URL = process.env.BASE_URL || 'https://www.chundra.site';
 
@@ -28,20 +33,27 @@ module.exports = async function handler(req, res) {
 
   console.log('Checkout request:', { zone, deliveryMethod, shippingCost, shippingLabel });
 
-  if (!items || items.length === 0) {
+  if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'No items in cart' });
   }
 
   try {
-    const lineItems = items.map(item => ({
+    const products = items.map(item => item && PRODUCTS[item.id]);
+    if (products.some(product => !product || product.status !== 'available' || product.price == null)) {
+      return res.status(400).json({ error: 'Cart contains an unavailable product' });
+    }
+
+    const cartDiscountCents = getCartDiscountCents(products);
+    const lineAmountsCents = getCartDiscountedLineAmountsCents(products);
+    const lineItems = products.map((product, index) => ({
       price_data: {
         currency: 'eur',
         product_data: {
-          name: item.name,
-          images: item.image ? [item.image] : [],
-          metadata: { chundra_id: item.id },
+          name: product.name,
+          images: product.images[0] ? [`${BASE_URL}/${product.images[0]}`] : [],
+          metadata: { chundra_id: product.id },
         },
-        unit_amount: Math.round(item.price * 100),
+        unit_amount: lineAmountsCents[index],
       },
       quantity: 1,
     }));
@@ -73,7 +85,8 @@ module.exports = async function handler(req, res) {
       metadata: {
         zone: zone || '',
         delivery_method: deliveryMethod || 'correos',
-        items: items.map(i => i.id).join(','),
+        items: products.map(product => product.id).join(','),
+        cart_discount_cents: String(cartDiscountCents),
         shipping_needs_confirmation: shippingCost === null ? 'true' : 'false',
       },
     };

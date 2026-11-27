@@ -80,7 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // Price HTML
     let priceHTML = '';
     if (p.price != null) {
-      priceHTML = `<p class="card-price"><strong>€${p.price}</strong></p>`;
+      const hasDiscount = p.originalPrice != null && p.discountPercent > 0;
+      priceHTML = `<p class="card-price${hasDiscount ? ' price-block' : ''}">${getProductPriceMarkup(p)}</p>`;
     }
 
     detailsEl.innerHTML = `

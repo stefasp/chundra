@@ -53,9 +53,19 @@ const Cart = {
   },
 
   getSubtotal() {
-    return this.getProducts().reduce((sum, p) => {
-      return sum + p.price;
-    }, 0);
+    return this.getSubtotalCents() / 100;
+  },
+
+  getSubtotalCents() {
+    return getCartSubtotalCents(this.getProducts());
+  },
+
+  getDiscountCents() {
+    return getCartDiscountCents(this.getProducts());
+  },
+
+  getDiscountedSubtotalCents() {
+    return this.getSubtotalCents() - this.getDiscountCents();
   },
 
   // ── Events ────────────────────────────────────────────────────

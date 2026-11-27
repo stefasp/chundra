@@ -23,6 +23,10 @@
             <span>Pieces total</span>
             <span id="cm-subtotal">—</span>
           </div>
+          <div id="cm-discount-row" class="cm-discount-row" style="display:none;">
+            <span>Black Friday extra discount (5%)</span>
+            <strong id="cm-cart-discount">—</strong>
+          </div>
 
           <!-- Step 1: Region selector -->
           <div id="cm-zone-block">
@@ -116,6 +120,8 @@
   const emptyMsg        = document.getElementById('cm-empty');
   const totalsEl        = document.getElementById('cm-totals');
   const subtotalEl      = document.getElementById('cm-subtotal');
+  const discountRow     = document.getElementById('cm-discount-row');
+  const discountEl      = document.getElementById('cm-cart-discount');
   const zoneBlock       = document.getElementById('cm-zone-block');
   const zoneSelect      = document.getElementById('cm-zone-select');
   const confirmedEl     = document.getElementById('cm-shipping-confirmed');
@@ -176,7 +182,10 @@
       itemList.appendChild(li);
     });
 
-    subtotalEl.textContent = `€${Cart.getSubtotal()}`;
+    subtotalEl.textContent = `€${formatProductPrice(Cart.getSubtotal())}`;
+    const discountCents = Cart.getDiscountCents();
+    discountRow.style.display = discountCents > 0 ? 'flex' : 'none';
+    discountEl.textContent = `−€${formatProductPrice(discountCents / 100)}`;
 
     if (selectedZone) {
       applyZone(products, selectedZone);
@@ -264,8 +273,8 @@
     breakdownEl.textContent    = result.breakdown || '';
     confirmNote.style.display  = result.needsConfirmation ? 'block' : 'none';
 
-    const total = Cart.getSubtotal() + result.cost;
-    totalEl.textContent      = `€${total}`;
+    const totalCents = Cart.getDiscountedSubtotalCents() + Math.round(result.cost * 100);
+    totalEl.textContent      = `€${formatProductPrice(totalCents / 100)}`;
     footerEl.style.display   = 'flex';
     checkoutBtn.disabled     = false;
   }
@@ -320,18 +329,12 @@
     const { correos, inpost } = calculateShippingOptions(products, selectedZone);
     const result = selectedMethod === 'inpost' && inpost ? inpost : correos;
 
-    const lineItems = products.map(p => ({
-      id: p.id, name: p.name,
-      price: p.price,
-      image: window.location.origin + '/' + p.images[0],
-    }));
-
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: lineItems,
+          items: products.map(p => ({ id: p.id })),
           shippingCost: result.cost,
           zone: selectedZone,
           deliveryMethod: selectedMethod,
