@@ -747,11 +747,17 @@ For indoor use only.`,
 
 const PRICE_OVERRIDES = {
   ariadna: 112,
-  zaira: 112,
-  traveler: 86,
+  zaira: 142,
+  traveler: 116,
   lunar: 98,
-  amalia: 108,
+  amalia: 138,
   bird: 36,
+  mistify: 79,
+  juana: 96,
+  mara: 96,
+  'open-wings': 72,
+  'melted-colors': 48,
+  'night-owl': 42,
 };
 
 const BLACK_FRIDAY_DISCOUNTS = {

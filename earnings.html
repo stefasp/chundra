@@ -172,6 +172,58 @@
       letter-spacing: 0.05em;
       padding: 10px 12px;
     }
+
+    .shipping-rate-section {
+      padding: 36px 0 52px;
+      background: #f5f3e8;
+    }
+    .shipping-rate-section > h2,
+    .shipping-rate-section > p {
+      margin-left: 5%;
+      margin-right: 5%;
+    }
+    .shipping-rate-section > h2 {
+      font-family: "Edu AU VIC WA NT Pre", cursive;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .shipping-rate-section > p,
+    .shipping-rate-notes {
+      color: #555;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .shipping-rate-block h3 {
+      margin: 0 3% 12px;
+      color: #594593;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .shipping-rate-section .table-wrap {
+      padding: 16px 3% 28px;
+    }
+    table.earnings-table.shipping-rate-table {
+      min-width: 760px;
+    }
+    .shipping-rate-notes {
+      margin: 0 3%;
+      padding: 18px 20px;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .shipping-rate-notes h3 {
+      margin: 0 0 8px;
+      color: #333;
+    }
+    .shipping-rate-notes p {
+      margin: 0 0 8px;
+    }
+    .shipping-rate-notes ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
   </style>
 </head>
 <body>
@@ -218,7 +270,53 @@
   </table>
 </div>
 
+<section class="shipping-rate-section" id="shipping-rates">
+  <h2>Shipping rates</h2>
+  <p>Current rates from the shipping calculator. InPost values include €4 packaging materials per package.</p>
+
+  <div class="shipping-rate-block">
+    <h3>Correos</h3>
+    <div class="table-wrap">
+      <table class="earnings-table shipping-rate-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Dimensions</th>
+            <th>Max weight</th>
+            <th>Spain</th>
+            <th>Europe</th>
+            <th>Rest of world</th>
+          </tr>
+        </thead>
+        <tbody id="shipping-correos-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="shipping-rate-block">
+    <h3>InPost Punto Pack</h3>
+    <div class="table-wrap">
+      <table class="earnings-table shipping-rate-table">
+        <thead id="shipping-inpost-thead"></thead>
+        <tbody id="shipping-inpost-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="shipping-rate-notes">
+    <h3>Packaging efficiency and packaging logic</h3>
+    <p><code>packingEfficiency</code> is a product value from 0 to 1: 0 means the piece fills most of the package volume; 1 means there is more free space around it. The current shipping calculator does not use this value, so changing it does not change the box or shipping price.</p>
+    <ul>
+      <li>Correos uses product dimensions and weight, adding 4 cm of protection on each side for fragile pieces. It does not add a separate monetary charge for the box or packing materials. For one flat-packable piece it checks the diagonal; for multiple pieces it checks the footprint, combined depth, and a 4 cm gap between pieces.</li>
+      <li>InPost adds 2 kg of packaging weight when choosing a weight tier, then adds €4 of materials per package. Italy and Poland have stricter size and weight limits.</li>
+      <li>Correos zones: Spain maps to Spain; Portugal and the rest of Europe map to Europe; other destinations map to rest of world. Flat-envelope Europe and rest-of-world rates are provisional.</li>
+      <li>Products with a shipping note may need a quote instead of standard Correos rates; <code>inpostOnly</code> products cannot use Correos.</li>
+    </ul>
+  </div>
+</section>
+
 <script src="products.js"></script>
+<script src="shipping.js"></script>
 <script>
 (function() {
   const WHOLESALE_DIVISOR = 3;
@@ -395,6 +493,55 @@
     `;
   }
 
+  function formatShippingPrice(price) {
+    return Number.isInteger(price) ? String(price) : price.toFixed(2);
+  }
+
+  function renderShippingRates() {
+    const correosBody = document.getElementById('shipping-correos-tbody');
+    const inpostHead = document.getElementById('shipping-inpost-thead');
+    const inpostBody = document.getElementById('shipping-inpost-tbody');
+    const destinationNames = {
+      spain: 'Spain',
+      portugal: 'Portugal',
+      france: 'France',
+      belgium: 'Belgium',
+      luxembourg: 'Luxembourg',
+      netherlands: 'Netherlands',
+      germany: 'Germany',
+      italy: 'Italy',
+      poland: 'Poland',
+    };
+
+    correosBody.innerHTML = BOXES.map(box => `
+      <tr>
+        <td>${box.label}</td>
+        <td>${box.dims.w} × ${box.dims.h} × ${box.dims.d} cm</td>
+        <td class="num">${box.maxWeight} kg</td>
+        <td class="num">€${formatShippingPrice(box.prices.spain)}</td>
+        <td class="num">€${formatShippingPrice(box.prices.europe)}</td>
+        <td class="num">€${formatShippingPrice(box.prices.world)}</td>
+      </tr>
+    `).join('');
+
+    const weightTiers = INPOST_COUNTRIES.spain.tiers;
+    inpostHead.innerHTML = `
+      <tr>
+        <th>Destination</th>
+        ${weightTiers.map(([limit]) => `<th>Up to ${limit} kg</th>`).join('')}
+        <th>Max weight</th>
+      </tr>
+    `;
+    inpostBody.innerHTML = Object.entries(INPOST_COUNTRIES).map(([country, data]) => `
+      <tr>
+        <td>${destinationNames[country] || country}</td>
+        ${data.tiers.map(([, price]) => `<td class="num">€${formatShippingPrice(price + MATERIALS_COST)}</td>`).join('')}
+        <td class="num">${data.maxWeight || 30} kg</td>
+      </tr>
+    `).join('');
+  }
+
+  renderShippingRates();
   buildTable('all');
 
   document.getElementById('earnings-filter-bar').addEventListener('click', e => {
