@@ -749,7 +749,7 @@ const PRICE_OVERRIDES = {
   ariadna: 112,
   zaira: 142,
   traveler: 116,
-  lunar: 98,
+  lunar: 128,
   amalia: 138,
   bird: 36,
   mistify: 79,
@@ -758,6 +758,10 @@ const PRICE_OVERRIDES = {
   'open-wings': 72,
   'melted-colors': 48,
   'night-owl': 42,
+  gaze: 42,
+  'sun-face': 106,
+  master: 72,
+  'floral-dream-2': 98,
 };
 
 const BLACK_FRIDAY_DISCOUNTS = {
