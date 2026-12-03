@@ -263,14 +263,14 @@
       let html = `<p class="pm-shipping-zone-label">Shipping to ${label}</p>`;
 
       if (inpost && inpost.cost !== null) {
-        const correosCost = correos.cost !== null ? `€${correos.cost}` : 'Quote';
+        const correosCost = correos.cost !== null ? formatShippingCost(correos) : 'Quote';
         html += `
           <table id="pm-shipping-table-inner">
             <tr><td>🏠 To your address</td><td>${correosCost}</td></tr>
-            <tr><td>📦 Inpost pickup</td><td>€${inpost.cost}</td></tr>
+            <tr><td>📦 Inpost pickup</td><td>${formatShippingCost(inpost)}</td></tr>
           </table>`;
       } else {
-        const correosCost = correos.cost !== null ? `€${correos.cost}` : 'Quote on request';
+        const correosCost = correos.cost !== null ? formatShippingCost(correos) : 'Quote on request';
         html += `<p class="pm-shipping-single">🏠 ${correosCost}</p>`;
       }
 
@@ -300,9 +300,9 @@
       if (p.shippingNote && correos.cost === null) {
         correosStr = 'Quote';
       } else {
-        correosStr = correos.cost !== null ? `€${correos.cost}` : 'Quote';
+        correosStr = correos.cost !== null ? formatShippingCost(correos) : 'Quote';
       }
-      const inpostStr = (inpost && inpost.cost !== null) ? `€${inpost.cost}` : '—';
+      const inpostStr = (inpost && inpost.cost !== null) ? formatShippingCost(inpost) : '—';
 
       return `<tr>
         <td>${z.flag} ${z.label}</td>

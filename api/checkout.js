@@ -6,11 +6,7 @@
 //   Settings → Environment Variables → add STRIPE_SECRET_KEY = sk_live_xxxx (or sk_test_ for testing)
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-const {
-  PRODUCTS,
-  getCartDiscountCents,
-  getCartDiscountedLineAmountsCents,
-} = require('../products');
+const { PRODUCTS } = require('../products');
 
 const BASE_URL = process.env.BASE_URL || 'https://www.chundra.site';
 
@@ -43,9 +39,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Cart contains an unavailable product' });
     }
 
-    const cartDiscountCents = getCartDiscountCents(products);
-    const lineAmountsCents = getCartDiscountedLineAmountsCents(products);
-    const lineItems = products.map((product, index) => ({
+    const lineItems = products.map(product => ({
       price_data: {
         currency: 'eur',
         product_data: {
@@ -53,7 +47,7 @@ module.exports = async function handler(req, res) {
           images: product.images[0] ? [`${BASE_URL}/${product.images[0]}`] : [],
           metadata: { chundra_id: product.id },
         },
-        unit_amount: lineAmountsCents[index],
+        unit_amount: Math.round(product.price * 100),
       },
       quantity: 1,
     }));
@@ -86,7 +80,6 @@ module.exports = async function handler(req, res) {
         zone: zone || '',
         delivery_method: deliveryMethod || 'correos',
         items: products.map(product => product.id).join(','),
-        cart_discount_cents: String(cartDiscountCents),
         shipping_needs_confirmation: shippingCost === null ? 'true' : 'false',
       },
     };

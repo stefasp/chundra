@@ -23,10 +23,6 @@
             <span>Pieces total</span>
             <span id="cm-subtotal">—</span>
           </div>
-          <div id="cm-discount-row" class="cm-discount-row" style="display:none;">
-            <span>Black Friday extra discount (5%)</span>
-            <strong id="cm-cart-discount">—</strong>
-          </div>
 
           <!-- Step 1: Region selector -->
           <div id="cm-zone-block">
@@ -120,8 +116,6 @@
   const emptyMsg        = document.getElementById('cm-empty');
   const totalsEl        = document.getElementById('cm-totals');
   const subtotalEl      = document.getElementById('cm-subtotal');
-  const discountRow     = document.getElementById('cm-discount-row');
-  const discountEl      = document.getElementById('cm-cart-discount');
   const zoneBlock       = document.getElementById('cm-zone-block');
   const zoneSelect      = document.getElementById('cm-zone-select');
   const confirmedEl     = document.getElementById('cm-shipping-confirmed');
@@ -183,9 +177,6 @@
     });
 
     subtotalEl.textContent = `€${formatProductPrice(Cart.getSubtotal())}`;
-    const discountCents = Cart.getDiscountCents();
-    discountRow.style.display = discountCents > 0 ? 'flex' : 'none';
-    discountEl.textContent = `−€${formatProductPrice(discountCents / 100)}`;
 
     if (selectedZone) {
       applyZone(products, selectedZone);
@@ -239,8 +230,8 @@
     if (hasInpost) {
       // Show both options
       deliveryMethodEl.style.display = 'block';
-      priceCorreos.textContent = correos && correos.cost !== null ? `€${correos.cost}` : 'Quote';
-      priceInpost.textContent  = `€${inpost.cost}`;
+      priceCorreos.textContent = correos && correos.cost !== null ? formatShippingCost(correos) : 'Quote';
+      priceInpost.textContent  = formatShippingCost(inpost);
       applyMethod(products, zone, selectedMethod, correos, inpost);
     } else {
       // Only one option — show it directly
@@ -269,11 +260,11 @@
       return;
     }
 
-    shippingCostEl.textContent = `€${result.cost}`;
+    shippingCostEl.textContent = formatShippingCost(result);
     breakdownEl.textContent    = result.breakdown || '';
     confirmNote.style.display  = result.needsConfirmation ? 'block' : 'none';
 
-    const totalCents = Cart.getDiscountedSubtotalCents() + Math.round(result.cost * 100);
+    const totalCents = Cart.getSubtotalCents() + Math.round(result.cost * 100);
     totalEl.textContent      = `€${formatProductPrice(totalCents / 100)}`;
     footerEl.style.display   = 'flex';
     checkoutBtn.disabled     = false;

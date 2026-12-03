@@ -23,21 +23,23 @@ Equivalencias de zonas para Correos:
 
 ## InPost Punto Pack
 
-Precio final por paquete, incluido el cargo de €4 por materiales de embalaje que agrega el cálculo.
+Precio público de InPost por peso (IVA incluido), más el cargo interno de €4 por materiales de embalaje que agrega el cálculo. Fuente: [tarifas oficiales de InPost](https://www.inpost.es/envia-con-nosotros/nuestras-tarifas-envio).
 
-| Destino | Hasta 1 kg | Hasta 2 kg | Hasta 4 kg | Hasta 10 kg | Hasta 30 kg* | Peso máximo |
-|---|---:|---:|---:|---:|---:|---:|
-| España | €9 | €9 | €11 | €18 | €32 | 30 kg |
-| Portugal | €10 | €10 | €13 | €21 | €38 | 30 kg |
-| Francia | €13 | €13 | €16 | €27 | €50 | 30 kg |
-| Bélgica | €13 | €14 | €16 | €27 | €50 | 30 kg |
-| Luxemburgo | €12 | €13 | €16 | €26 | €48 | 30 kg |
-| Países Bajos | €13 | €14 | €16 | €27 | €50 | 30 kg |
-| Alemania | €17 | €18 | €19 | €39 | €74 | 30 kg |
-| Italia | €16 | €16 | €17 | €26 | €48 | 25 kg |
-| Polonia | €16 | €17 | €20 | €30 | €56 | 25 kg |
+| Destino | Hasta 1 kg | Hasta 2 kg | Hasta 3 kg | Hasta 5 kg | Hasta 7 kg | Hasta 10 kg | Hasta 15 kg | Hasta 20 kg | Hasta 25 kg | Hasta 30 kg* | Peso máximo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| España | €9.28 | €9.74 | €10.27 | €11.03 | €14.29 | €17.90 | €22.76 | €27.84 | €32.64 | €37.43 | 30 kg |
+| Portugal | €9.77 | €10.61 | €11.51 | €12.99 | €16.69 | €21.34 | €27.91 | €34.74 | €40.94 | €47.73 | 30 kg |
+| Francia | €13.23 | €13.76 | €14.72 | €15.96 | €21.09 | €27.08 | €35.63 | €41.62 | €48.39 | €53.58 | 30 kg |
+| Bélgica | €13.23 | €13.76 | €14.72 | €15.96 | €21.09 | €27.08 | €35.63 | €41.62 | €48.39 | €53.58 | 30 kg |
+| Luxemburgo | €13.23 | €13.76 | €14.72 | €15.96 | €21.09 | €27.08 | €35.63 | €41.62 | €48.39 | €53.58 | 30 kg |
+| Países Bajos | €13.23 | €13.76 | €14.72 | €15.96 | €21.09 | €27.08 | €35.63 | €41.62 | €48.39 | €53.58 | 30 kg |
+| Alemania | €16.96 | €17.81 | €18.42 | €19.08 | €33.12 | €39.51 | €47.54 | €53.76 | €59.55 | €62.09 | 30 kg |
+| Italia | €15.76 | €16.62 | €16.91 | €17.20 | €21.61 | €26.64 | €33.97 | €39.18 | €44.09 | — | 25 kg |
+| Polonia | €16.65 | €17.22 | €18.21 | €19.53 | €24.73 | €29.76 | €37.10 | €42.30 | €52.62 | — | 25 kg |
 
-* El tramo de hasta 30 kg está limitado a 25 kg en Italia y Polonia. El peso usado para elegir el tramo incluye 2 kg de embalaje. Un pedido puede dividirse en varios paquetes; cada uno se cobra por separado y suma €4 de materiales. Italia y Polonia también tienen límites de tamaño más estrictos.
+* El precio por tramo incluye los €4 de materiales. Para elegir el tramo de InPost, se suman 2 kg de embalaje una sola vez por paquete, no por producto; si el pedido se divide, cada paquete suma 2 kg. Este peso extra no se aplica a Correos. Italia y Polonia tienen un peso máximo de 25 kg, por eso no hay tarifa de 30 kg; también tienen límites de tamaño más estrictos.
+
+La calculadora interactiva de InPost mostró una tarifa distinta para Luxemburgo (€8.39 a 1 kg); esta grilla sigue la tabla pública de tarifas, que indica €9.23.
 
 ## Excepciones por producto
 

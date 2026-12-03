@@ -60,14 +60,6 @@ const Cart = {
     return getCartSubtotalCents(this.getProducts());
   },
 
-  getDiscountCents() {
-    return getCartDiscountCents(this.getProducts());
-  },
-
-  getDiscountedSubtotalCents() {
-    return this.getSubtotalCents() - this.getDiscountCents();
-  },
-
   // ── Events ────────────────────────────────────────────────────
   _notify() {
     window.dispatchEvent(new CustomEvent('cartUpdated', {

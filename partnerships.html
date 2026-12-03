@@ -98,37 +98,32 @@
       margin: 0 0 10px;
     }
     .partner-price-block {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 10px;
-      align-items: baseline;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       border-top: 1px solid #f0f0f0;
       padding-top: 10px;
     }
+    .partner-price-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      text-align: center;
+    }
     .partner-price-label {
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: #aaa;
-      width: 100%;
     }
-    .partner-my-price {
-      font-size: 1.1rem;
+    .partner-price-amount {
+      font-size: 1rem;
       font-weight: 700;
       color: #594593;
-    }
-    .partner-retail-price {
-      font-size: 0.8rem;
-      color: #999;
-    }
-    .partner-min-tag {
-      font-size: 0.6rem;
-      background: #f0eefa;
-      color: #594593;
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-weight: 500;
-      vertical-align: middle;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .partner-contact {
@@ -207,7 +202,7 @@
     distintivo para tu tienda, hablemos.
   </p>
   <p class="note">
-    Los precios mostrados son los que te ofrezco a vos, no es el precio final al público. Entrego en persona en Málaga sin costo de envío.
+    PVP sugerido al público · ganancia del partner (40% del PVP) · costo del partner (mi precio de lista). Entrego en persona en Málaga sin costo de envío.
   </p>
 
   <div class="filter-bar edu-italic" id="partner-filter-bar" style="position: static; transform: none; display: inline-flex; margin-top: 24px;">
@@ -252,6 +247,10 @@
   const FRAMING_LABELS = { 'framed': 'Framed', 'unframed': 'Unframed', 'stretched canvas': 'Stretched canvas' };
   const PAINTING_CATS = ['cuadros', 'dibujo'];
 
+  function formatEuro(amount) {
+    return '€' + amount.toFixed(2).replace(/\.00$/, '');
+  }
+
   function buildGallery(filter) {
     gallery.innerHTML = '';
 
@@ -286,12 +285,9 @@
       const isSold = p.status === 'sold';
       const isPainting = PAINTING_CATS.some(function(c) { return (p.category || []).includes(c); });
 
-      // Wholesale price with minimum €10/h floor
-      const cost = p.productionCost || 0;
-      const hours = p.hoursWorked || 0;
-      const calcPrice = Math.round(retailPrice / 3);
-      const minPrice = hours > 0 ? Math.round(10 * hours + cost) : 0;
-      const wholesalePrice = Math.max(calcPrice, minPrice);
+      const partnerPVP = Math.round(retailPrice / 0.6 * 100) / 100;
+      const partnerGain = Math.round(partnerPVP * 0.4 * 100) / 100;
+      const partnerCost = retailPrice;
 
       // Dimensions
       var dimsStr = '';
@@ -330,7 +326,9 @@
           dimsHtml +
           framingHtml +
           '<div class="partner-price-block">' +
-            '<span class="partner-my-price">€' + wholesalePrice + '</span>' +
+            '<div class="partner-price-item"><span class="partner-price-amount">' + formatEuro(partnerPVP) + '</span><span class="partner-price-label">PVP</span></div>' +
+            '<div class="partner-price-item"><span class="partner-price-amount">' + formatEuro(partnerGain) + '</span><span class="partner-price-label">Gain (40%)</span></div>' +
+            '<div class="partner-price-item"><span class="partner-price-amount">' + formatEuro(partnerCost) + '</span><span class="partner-price-label">Cost</span></div>' +
           '</div>' +
         '</div>';
       gallery.appendChild(card);
