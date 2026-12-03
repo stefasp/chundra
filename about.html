@@ -66,11 +66,21 @@
       color: #666;
       font-style: italic;
     }
-    .about-section {
-      width: 80%;
-      max-width: 760px;
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 0.75fr);
+      align-items: start;
+      gap: clamp(32px, 5vw, 72px);
+      width: min(86%, 1160px);
       margin: 0 auto;
-      padding: 60px 0;
+      padding: 60px 0 48px;
+    }
+    .about-section {
+      width: 100%;
+      max-width: 640px;
+      margin: 0;
+      padding: 0;
+      text-align: left;
     }
     .about-section + .about-section {
       border-top: 1px solid #d8d5c3;
@@ -90,23 +100,54 @@
       font-weight: 200;
     }
     .about-section p:last-child { margin-bottom: 0; }
-    .lang-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #bbb;
-      margin-bottom: 32px;
+    .about-quote {
+      position: relative;
+      max-width: 640px;
+      margin: 2rem auto 2.4rem;
+      padding: 2rem 1.5rem 1.6rem;
+      border-left: 3px solid #9a8ac7;
+      border-radius: 0 6px 6px 0;
+      background: #f5f3e8;
+      color: #594593;
+      font-family: "Edu AU VIC WA NT Pre", cursive;
+      font-size: clamp(1.05rem, 2.7vw, 1.25rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .about-quote::before {
+      content: "“";
+      position: absolute;
+      top: -0.35rem;
+      left: 0.9rem;
+      color: #8f7abd;
+      font-size: 4rem;
+      font-style: normal;
+      line-height: 1;
     }
     .about-image-wrap {
-      text-align: center;
-      padding: 0 0 48px;
+      text-align: right;
+      padding: 0;
     }
     .about-image-wrap img {
-      max-width: 520px;
-      width: 90%;
+      max-width: 420px;
+      width: 100%;
       border: 10px solid #fff;
       transform: rotate(-1deg);
       box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 760px) {
+      .about-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        width: 84%;
+        padding: 40px 0 48px;
+      }
+      .about-image-wrap img {
+        width: 85%;
+      }
     }
   </style>
 </head>
@@ -145,22 +186,33 @@
 </section>
 
 <!-- EN -->
+<div class="about-layout">
 <div class="about-section">
-  <p class="lang-label">English</p>
   <h2>Unveiling the unconscious</h2>
   <p>I'm Stefania Spangenberg, the artist behind Chundra.
-    I was born in Uruguay, grew up in Argentina, and currently live in Spain. From a young age, I had this feeling of not completely belonging anywhere, which ultimately makes me feel like I belong everywhere, wherever I choose to be. Being firmly grounded in the land I inhabit creates my sense of belonging.
     <br>
-    I grew up in the oldest neighborhood in Buenos Aires, where history and culture are in every little corner, captivating me as I discovered them at every turn. Life presented me with many challenges, including a near-death experience, and everything that happened helped me become a stronger version of myself.
+    I grew up in the oldest neighborhood in Buenos Aires, where history and culture are found on every corner, captivating me as I discovered them. Life presented me with many challenges, including a near-death experience, the loss of my father, and navigating a family member's addiction (and thankfully, their recovery).
     <br>
-    My work focuses on creating pieces that invite us to reflect and live a more complete life where the unsettling inner voices are listened to too. Inspired by ancient art and modern culture, I wonder how our culture would change if we began to value the wisdom lost in the past. Themes such as gender, relationships, society, and ethics are recurring themes in my work. Many of my works are created using mixed media; I'm interested in illustration, painting, sculpture, and what happens when they all come together, how the different fields relate to one another.
+    Each experience left its mark, a clear sense of how complex it is to be human: being oneself, being for others, how feeling and thinking about what we feel are constantly being shaped.
     <br>
+    Having a reflective and philosophical habit of considering experiences allowed me to move from a visceral state to a calmer one. There are so many things we don't know, or will never know, but at least knowing what you don't know, recognizing the limits, is a different way of being. Deep down, everything led me to formulate as my guiding principle something that felt like the famous Serenity Prayer:
+  </p>
+  <blockquote class="about-quote">
+    God, grant me the serenity to accept the things I cannot change, courage to change the things I can, and wisdom to know the difference.
+  </blockquote>
+  <p>
+    My work focuses on creating pieces that invite us to reflect, where the diverse voices that inhabit and surround us can be heard. In my attempt to question the present, I look to the past to understand how we got here, to see how reality can be different, and, ideally, how we can build a better future.
+    <br>
+    Themes such as gender, relationships, society, and ethics are recurrent in my work. Many of my pieces are created using mixed media; I'm interested in illustration, painting, sculpture, and what happens when they all combine, how the different fields relate to each other.
+  </p>
+  <p class="hide">
     I see how much of who we are is shaped by our routines, by the things we do, no matter how small. I see how much is lost in the way we currently do things, how much pause, how much of the present moment is lost. Some of my works seek to recapture these moments, to humble us, to bring us closer to the divine. When religions crumble, our sense of purpose also crumbles; we need to find meaning, pleasure, and gratitude in what seems small, we need to reconnect with what is truly immense.
   </p>
 </div>
 <!-- Image -->
 <div class="about-image-wrap">
   <img src="images/about2.png" alt="Stefania Spangenberg shaping a ceramic vessel in her studio">
+</div>
 </div>
 
 
