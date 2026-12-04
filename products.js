@@ -389,6 +389,46 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
     ],
   },
 
+  'mediterranean-autumn-01': {
+    id: 'mediterranean-autumn-01', name: 'Mediterranean Autumn Bronze', subtitle: 'Somewhere in Greece',
+    category: ['wallart'], status: 'available', wholesaleAvailable: true,
+    price: 49, fragile: true,
+    dims: { w: 19, h: 36, d: 2 },
+    dimsCompact: { w: 19, h: 15, d: 2 },
+    weight: 0.5, productionCost: 2.5, hoursWorked: 2, packingEfficiency: 0.25,
+    materials: 'Ceramic, bright glaze, underglazes, textile.',
+    collection: 'Somewhere in Greece',
+    description: `A vibrant mural that blends Mediterranean aesthetics with autumnal colors, offering elegance and warmth. It is part of the "Somewhere in Greece" collection.`,
+    images: [
+      'images/mediterranean-autumn-snake-01.png',
+      'images/mediterranean-autumn-snake-02.png',
+      'images/mediterranean-autumn-snake-03.png',
+      'images/mediterranean-autumn-snake-04.png',
+      'images/mediterranean-autumn-snake-05.png',
+      'images/mediterranean-autumn-snake-06.png',
+    ],
+  },
+
+  'mediterranean-autumn-02': {
+    id: 'mediterranean-autumn-02', name: 'Mediterranean Autumn Deep Blue', subtitle: 'Somewhere in Greece',
+    category: ['wallart'], status: 'available', wholesaleAvailable: true,
+    price: 49, fragile: true,
+    dims: { w: 19, h: 36, d: 2 },
+    dimsCompact: { w: 19, h: 15, d: 2 },
+    weight: 0.5, productionCost: 2.5, hoursWorked: 2, packingEfficiency: 0.25,
+    materials: 'Ceramic, bright glaze, underglazes, textile.',
+    collection: 'Somewhere in Greece',
+    description: `A vibrant mural that blends Mediterranean aesthetics with autumnal colors, offering elegance and warmth. It is part of the "Somewhere in Greece" collection.`,
+    images: [
+      'images/mediterranean-autumn-01.png',
+      'images/mediterranean-autumn-02.png',
+      'images/mediterranean-autumn-03.png',
+      'images/mediterranean-autumn-04.png',
+      'images/mediterranean-autumn-05.png',
+      'images/mediterranean-autumn-06.png',
+    ],
+  },
+
   'bright-star-1': {
     id: 'bright-star-1', name: 'Bright Star 1', subtitle: 'Wall art collection',
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
@@ -422,7 +462,13 @@ This new wall piece brings together a vibrant palette of pinks, purples and blue
 The background is crafted in textured clay with grog (chamotte), contrasting with the smooth, carefully shaped clay of the bird. A combination of materials and finishes that gives the piece its own character.
 
 Inspired by the richness of Mexican aesthetics, this piece balances bold colours and expressive details with an elegant, sophisticated presence.`,
-    images: ['images/openWings-01.png', 'images/openWings-02.png', 'images/openWings-03.png'],
+    images: [
+      'images/openWings-01.png',
+      'images/openWings-02.png',
+      'images/openWings-03.png',
+      'images/openWings-04.png',
+      'images/openWings-05.png',
+    ],
   },
 
   // ─── CUADROS ───────────────────────────────────────────────────
@@ -702,7 +748,7 @@ But after this catharsis, I was able to see one of my deepest fears and greatest
   'night-forest': {
     id: 'night-forest', name: 'Night Forest',
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
-    price: 78, fragile: false,
+    price: 78, fragile: false, productionCost: 6,
     dims: { w: 28.5, h: 20, d: 0 },
     weight: 0.8,
     framed: 'framed',
@@ -756,6 +802,8 @@ const PRICE_OVERRIDES = {
   juana: 96,
   mara: 96,
   'open-wings': 72,
+  'mediterranean-autumn-01': 49,
+  'mediterranean-autumn-02': 49,
   'melted-colors': 48,
   'night-owl': 42,
   gaze: 42,

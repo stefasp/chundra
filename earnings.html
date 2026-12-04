@@ -300,7 +300,7 @@
   const summaryEl = document.getElementById('earnings-summary');
 
   function fmt(n) {
-    if (n === null || n === undefined || isNaN(n)) return '<span class="na">—</span>';
+    if (n === null || n === undefined || isNaN(n)) return '<span class="na" title="Missing data">—</span>';
     const cls = n >= 0 ? 'positive' : 'negative';
     return `<span class="${cls}">€${n.toFixed(2).replace(/\.00$/, '')}</span>`;
   }
@@ -308,32 +308,54 @@
   function buildTable(filter) {
     tbody.innerHTML = '';
 
-    // Sort within each group by hours worked (ascending)
+    // Keep products without recorded hours at the end of their group.
+    const compareHours = (a, b) => {
+      const hoursA = PRODUCTS[a].hoursWorked;
+      const hoursB = PRODUCTS[b].hoursWorked;
+      if (hoursA == null) return hoursB == null ? 0 : 1;
+      if (hoursB == null) return -1;
+      return hoursA - hoursB;
+    };
+
     const allSorted = getSortedProductOrder();
     const sculptureIds = allSorted.filter(id => {
       const p = PRODUCTS[id];
-      return p && !isPainting(p) && p.status !== 'sold' && p.productionCost !== undefined;
-    }).sort((a, b) => (PRODUCTS[a].hoursWorked || 0) - (PRODUCTS[b].hoursWorked || 0));
+      return p && !isPainting(p) && p.status !== 'sold';
+    }).sort(compareHours);
     const paintingIds = allSorted.filter(id => {
       const p = PRODUCTS[id];
-      return p && isPainting(p) && p.status !== 'sold' && p.productionCost !== undefined;
-    }).sort((a, b) => (PRODUCTS[a].hoursWorked || 0) - (PRODUCTS[b].hoursWorked || 0));
+      return p && isPainting(p) && p.status !== 'sold';
+    }).sort(compareHours);
     const sortedByHours = [...sculptureIds, ...paintingIds];
-
-    const ids = sortedByHours.filter(id => {
+    const soldByHours = allSorted.filter(id => {
       const p = PRODUCTS[id];
-      if (!p) return false;
+      return p && p.status === 'sold';
+    }).sort(compareHours);
+
+    const matchesFilter = id => {
+      const p = PRODUCTS[id];
       if (filter === 'sculptures') return !isPainting(p);
       if (filter === 'paintings') return isPainting(p);
       return true;
-    });
+    };
+    const ids = [
+      ...sortedByHours.filter(matchesFilter),
+      ...soldByHours.filter(matchesFilter),
+    ];
 
     let lastGroup = null;
+    let soldHeaderAdded = false;
     ids.forEach(id => {
       const p = PRODUCTS[id];
       const group = isPainting(p) ? 'Paintings & Drawings' : 'Sculptures & Wall Art';
 
-      if (group !== lastGroup && filter === 'all') {
+      if (p.status === 'sold' && !soldHeaderAdded) {
+        const tr = document.createElement('tr');
+        tr.className = 'group-header';
+        tr.innerHTML = '<td colspan="7">Sold</td>';
+        tbody.appendChild(tr);
+        soldHeaderAdded = true;
+      } else if (p.status !== 'sold' && group !== lastGroup && filter === 'all') {
         const tr = document.createElement('tr');
         tr.className = 'group-header';
         tr.innerHTML = `<td colspan="7">${group}</td>`;
@@ -342,22 +364,21 @@
       }
 
       const retailPrice = p.price;
-      const cost = p.productionCost || 0;
-      const hours = p.hoursWorked || 0;
-
-      const profitRetail   = retailPrice - cost;
-      const profitPerHour  = hours ? profitRetail / hours : null;
-
-      const partnerPVP = Math.round(retailPrice / 0.6 * 100) / 100;
-      const partnerGain = Math.round(partnerPVP * 0.4 * 100) / 100;
+      const cost = p.productionCost;
+      const hours = p.hoursWorked;
+      const hasProfitInputs = retailPrice != null && cost != null && hours != null && hours > 0;
+      const profitPerHour = hasProfitInputs ? (retailPrice - cost) / hours : null;
+      const partnerPVP = retailPrice != null ? Math.round(retailPrice / 0.6 * 100) / 100 : null;
+      const partnerGain = partnerPVP != null ? Math.round(partnerPVP * 0.4 * 100) / 100 : null;
+      const missing = fmt(null);
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td class="piece-name"><img class="piece-img" src="${p.images[0]}" alt="">${p.name}</td>
-        <td class="num">€${cost}</td>
-        <td class="num border-right">${hours ?? '<span class="na">—</span>'}</td>
-        <td class="num">€${retailPrice}</td>
-        <td class="num">${profitPerHour !== null ? fmt(profitPerHour) + '/h' : '<span class="na">—</span>'}</td>
+        <td class="num">${cost != null ? `€${cost}` : missing}</td>
+        <td class="num border-right">${hours != null ? hours : missing}</td>
+        <td class="num">${retailPrice != null ? `€${retailPrice}` : missing}</td>
+        <td class="num">${profitPerHour !== null ? fmt(profitPerHour) + '/h' : missing}</td>
         <td class="num border-left">${fmt(partnerPVP)}</td>
         <td class="num">${fmt(partnerGain)}</td>
       `;
@@ -372,7 +393,8 @@
     // summary always compares both categories side by side.
     const allIds = getSortedProductOrder().filter(id => {
       const p = PRODUCTS[id];
-      return p && p.status !== 'sold' && p.productionCost !== undefined;
+      return p && p.status !== 'sold' && p.price != null &&
+        p.productionCost != null && p.hoursWorked != null && p.hoursWorked > 0;
     });
 
     const sculptureIds = allIds.filter(id => !isPainting(PRODUCTS[id]));

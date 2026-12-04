@@ -354,6 +354,7 @@ section.gallery-container { padding: 60px 0; }
   position: relative;
   overflow: hidden;
 }
+#gallerylink .card.sold { order: 1; }
 .card.sold::after {
     content: "Sold out";
     position: absolute;
