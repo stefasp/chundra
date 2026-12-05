@@ -43,9 +43,12 @@ body {
 }
 .cat-desc-body {
   font-size: 0.88rem;
-  color: #777;
+  color: #535353;
   line-height: 1.8;
   font-weight: 200;
+}
+.cat-desc-body--ritual {
+  font-size: 1.1rem;
 }
 
 /* ── Marquee — always below modals ── */

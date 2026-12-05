@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
       body: "Each Guardian embodies a human quality — courage, patience, kindness, resilience, curiosity. Chosen with intention, it becomes a gentle daily reminder of the person you want to become. Over time, these small reminders help shape the mindset you bring into your life, one day at a time."
     },
     ritual: {
-      title: "A ritual object is completed by the person who lives with it.",
       body: "Every piece includes a simple reflective exercise, but its meaning is never predetermined. It emerges through your own thoughts, memories, and intentions. These objects invite you to pause, pay attention, and return to the questions that matter most. Over time, they become personal landmarks in your own story."
     },
   };
@@ -36,7 +35,9 @@ document.addEventListener('DOMContentLoaded', function () {
       // Show category description if available
       if (CAT_DESCRIPTIONS[filter] && catDescEl && catDescText) {
         const desc = CAT_DESCRIPTIONS[filter];
-        catDescText.innerHTML = `<p class="cat-desc-title">${desc.title}</p><p class="cat-desc-body">${desc.body}</p>`;
+        const title = desc.title ? `<p class="cat-desc-title">${desc.title}</p>` : '';
+        const bodyClass = filter === 'ritual' ? 'cat-desc-body cat-desc-body--ritual' : 'cat-desc-body';
+        catDescText.innerHTML = `${title}<p class="${bodyClass}">${desc.body}</p>`;
         catDescEl.style.display = 'block';
       } else if (catDescEl) {
         catDescEl.style.display = 'none';
