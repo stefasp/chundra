@@ -270,7 +270,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
 
   'candle-cat': {
     id: 'candle-cat', name: 'Cat Candle Holder Pink', subtitle: 'Wall art collection',
-    category: ['wallart', 'ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['wallart', 'ritual', 'functional'], status: 'available', wholesaleAvailable: true,
     price: 55, fragile: true,
     dims: { w: 14, h: 20, d: 7 },
     weight: 0.5, productionCost: 5, hoursWorked: 2, packingEfficiency: 0.85,
@@ -281,7 +281,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
   },
   'candle-cat-blue': {
     id: 'candle-cat-blue', name: 'Cat Candle Holder Blue', subtitle: 'Wall art collection',
-    category: ['wallart', 'ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['wallart', 'ritual', 'functional'], status: 'available', wholesaleAvailable: true,
     price: 55, fragile: true,
     dims: { w: 14, h: 20, d: 7 },
     weight: 0.5, productionCost: 5, hoursWorked: 2, packingEfficiency: 0.85,
@@ -324,7 +324,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
 
   'candle-freckles': {
     id: 'candle-freckles', name: 'Malva Freckles Candle Holder', subtitle: 'Wall art collection',
-    category: ['wallart'], status: 'available', wholesaleAvailable: true,
+    category: ['wallart', 'functional'], status: 'available', wholesaleAvailable: true,
     price: 48, fragile: true,
     dims: { w: 14, h: 20, d: 7 },
     weight: 0.5, productionCost: 5, hoursWorked: 1.5, packingEfficiency: 0.85,
@@ -336,7 +336,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
 
   'melted-colors': {
     id: 'melted-colors', name: 'Melted Colors Candle Holder', subtitle: 'Wall art collection',
-    category: ['wallart'], status: 'available', wholesaleAvailable: true,
+    category: ['wallart', 'functional'], status: 'available', wholesaleAvailable: true,
     price: 48, fragile: true,
     dims: { w: 14, h: 20, d: 7 },
     weight: 0.5, productionCost: 5, hoursWorked: 2.3, packingEfficiency: 0.85,

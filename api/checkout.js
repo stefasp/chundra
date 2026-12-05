@@ -29,6 +29,11 @@ module.exports = async function handler(req, res) {
 
   console.log('Checkout request:', { zone, deliveryMethod, shippingCost, shippingLabel });
 
+  const isLocalPickup = deliveryMethod === 'local-pickup';
+  if (isLocalPickup && zone !== 'spain') {
+    return res.status(400).json({ error: 'Local pickup is only available in Spain' });
+  }
+
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'No items in cart' });
   }
@@ -53,7 +58,7 @@ module.exports = async function handler(req, res) {
     }));
 
     // Add shipping as line item if cost is known
-    if (shippingCost && shippingCost > 0) {
+    if (!isLocalPickup && shippingCost && shippingCost > 0) {
       lineItems.push({
         price_data: {
           currency: 'eur',
@@ -80,7 +85,7 @@ module.exports = async function handler(req, res) {
         zone: zone || '',
         delivery_method: deliveryMethod || 'correos',
         items: products.map(product => product.id).join(','),
-        shipping_needs_confirmation: shippingCost === null ? 'true' : 'false',
+        shipping_needs_confirmation: !isLocalPickup && shippingCost === null ? 'true' : 'false',
       },
     };
 
@@ -107,6 +112,12 @@ module.exports = async function handler(req, res) {
       };
       // Still need a billing address for the card — but not full shipping form
       sessionConfig.billing_address_collection = 'required';
+    } else if (isLocalPickup) {
+      sessionConfig.custom_text = {
+        submit: {
+          message: 'Local pickup at El Palo, Málaga. No shipping address is needed.',
+        },
+      };
     } else {
       // Home delivery: standard shipping address collection
       sessionConfig.shipping_address_collection = {

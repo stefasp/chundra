@@ -19,7 +19,7 @@
   const ariadnaIndex = remainingWorks.findIndex(product => product.id === 'ariadna');
   if (ariadnaIndex !== -1) {
     const [ariadna] = remainingWorks.splice(ariadnaIndex, 1);
-    remainingWorks.splice(Math.floor(remainingWorks.length / 2), 0, ariadna);
+    remainingWorks.push(ariadna);
   }
 
   [...firstWorks, ...remainingWorks].forEach(product => {

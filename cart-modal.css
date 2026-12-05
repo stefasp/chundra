@@ -60,7 +60,7 @@
   top: 0;
   right: 0;
   height: 100%;
-  width: 480px;
+  width: 660px;
   max-width: 100vw;
   background: #EBE9D4;
   display: flex;
@@ -334,24 +334,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
-  color: #aaa;
+  font-size: 0.90rem;
+  color: #5e5e5e;
   margin: 0;
   text-align: center;
   line-height: 1.4;
 }
 #cm-stripe-note img {
-  width: 14px;
-  height: 14px;
-  opacity: 0.5;
+  width: 111px;
+  height: auto;
   flex-shrink: 0;
 }
 
 .cm-error { font-size: 0.82rem; color: #d11040; text-align: center; }
-
-@media (max-width: 520px) {
-  #cm-panel { width: 100vw; }
-}
 
 /* ── Delivery method selector ── */
 #cm-delivery-method {
@@ -368,6 +363,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
+}
+#cm-delivery-options.has-pickup {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .cm-delivery-btn {
   display: flex;
@@ -418,6 +416,12 @@
   margin-bottom: 0.3rem;
 }
 .cm-confirm-note p { margin: 0; }
+
+@media (max-width: 520px) {
+  #cm-panel { width: 100vw; }
+  #cm-delivery-options.has-pickup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cm-btn-local-pickup { grid-column: 1 / -1; }
+}
 
 /* ── No shipping method message ── */
 .cm-email-copy {

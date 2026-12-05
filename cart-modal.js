@@ -1,7 +1,6 @@
 // cart-modal.js — Chundra
-// Supports two delivery methods: Correos (home) and Inpost (pickup point)
-// Inpost only shown for supported countries. For large paintings, only the
-// supported method is shown.
+// Supports Correos (home), Inpost (pickup point), and local pickup in Spain.
+// Inpost is only shown for supported countries and products.
 
 (function () {
   const html = `
@@ -55,7 +54,7 @@
             </button>
           </div>
 
-          <!-- Step 2: Delivery method (only for Inpost zones) -->
+          <!-- Step 2: Delivery method (when multiple options are available) -->
           <div id="cm-delivery-method" style="display:none;">
             <p id="cm-delivery-label">How would you like to receive it?</p>
             <div id="cm-delivery-options">
@@ -68,6 +67,11 @@
                 <span class="cm-delivery-icon">📦</span>
                 <span class="cm-delivery-name">Inpost pickup point</span>
                 <span class="cm-delivery-price" id="cm-price-inpost">—</span>
+              </button>
+              <button class="cm-delivery-btn" data-method="local-pickup" id="cm-btn-local-pickup" style="display:none;">
+                <span class="cm-delivery-icon">📍</span>
+                <span class="cm-delivery-name">Local Pickup – El Palo, Málaga</span>
+                <span class="cm-delivery-price" id="cm-price-local-pickup">FREE</span>
               </button>
             </div>
           </div>
@@ -93,7 +97,7 @@
         </div>
         <button id="cm-checkout-btn" disabled>Proceed to checkout</button>
         <p id="cm-stripe-note">
-          <img src="images/icons/lock.png" alt="Secure">
+          <img src="images/payment-methods.png" alt="Accepted payment methods">
           Payment processed securely via Stripe. You'll be redirected to complete your order.
         </p>
         <p id="cm-checkout-error" style="display:none;" class="cm-error"></p>
@@ -123,11 +127,15 @@
   const changeBtn       = document.getElementById('cm-shipping-change-btn');
   const deliveryMethodEl = document.getElementById('cm-delivery-method');
   const deliveryBtns    = document.querySelectorAll('.cm-delivery-btn');
+  const deliveryOptions = document.getElementById('cm-delivery-options');
   const priceCorreos    = document.getElementById('cm-price-correos');
   const priceInpost     = document.getElementById('cm-price-inpost');
+  const priceLocalPickup = document.getElementById('cm-price-local-pickup');
   const btnCorreos      = document.getElementById('cm-btn-correos');
   const btnInpost       = document.getElementById('cm-btn-inpost');
+  const btnLocalPickup  = document.getElementById('cm-btn-local-pickup');
   const shippingRow     = document.getElementById('cm-shipping-row');
+  const shippingRowLabel = shippingRow.querySelector('span');
   const shippingCostEl  = document.getElementById('cm-shipping-cost');
   const breakdownEl     = document.getElementById('cm-shipping-breakdown');
   const confirmNote     = document.getElementById('cm-shipping-confirm');
@@ -211,8 +219,15 @@
 
     const { correos, inpost, noMethod } = calculateShippingOptions(products, zone);
 
+    const hasLocalPickup = zone === 'spain';
+    const hasInpost = inpost && inpost.cost !== null;
+    btnLocalPickup.style.display = hasLocalPickup ? 'flex' : 'none';
+    btnInpost.style.display = hasInpost ? 'flex' : 'none';
+    priceLocalPickup.textContent = 'FREE';
+    deliveryOptions.classList.toggle('has-pickup', hasLocalPickup && hasInpost);
+
     // No shipping method available at all → show contact message
-    if (noMethod) {
+    if (noMethod && !hasLocalPickup) {
       deliveryMethodEl.style.display = 'none';
       shippingRow.style.display      = 'block';
       shippingCostEl.textContent     = '';
@@ -224,9 +239,16 @@
       return;
     }
 
-    // Show/hide delivery method selector
-    const hasInpost = inpost && inpost.cost !== null;
+    if (hasLocalPickup) {
+      deliveryMethodEl.style.display = 'block';
+      priceCorreos.textContent = correos && correos.cost !== null ? formatShippingCost(correos) : 'Quote';
+      priceInpost.textContent  = hasInpost ? formatShippingCost(inpost) : '—';
+      if (selectedMethod === 'inpost' && !hasInpost) selectedMethod = 'correos';
+      applyMethod(products, zone, selectedMethod, correos, inpost);
+      return;
+    }
 
+    // Show/hide delivery method selector
     if (hasInpost) {
       // Show both options
       deliveryMethodEl.style.display = 'block';
@@ -243,12 +265,20 @@
   function applyMethod(products, zone, method, correos, inpost) {
     // Update button active state
     deliveryBtns.forEach(b => b.classList.toggle('active', b.dataset.method === method));
-    const result = method === 'inpost' ? inpost : correos;
+    const result = method === 'local-pickup'
+      ? localPickupResult()
+      : method === 'inpost' ? inpost : correos;
     applyResult(products, zone, result);
+  }
+
+  function localPickupResult() {
+    return { cost: 0, breakdown: '', needsConfirmation: false, method: 'local-pickup' };
   }
 
   function applyResult(products, zone, result) {
     shippingRow.style.display = 'block';
+    const isLocalPickup = result?.method === 'local-pickup';
+    shippingRowLabel.textContent = isLocalPickup ? 'Local Pickup – El Palo, Málaga' : 'Shipping';
 
     // No shipping method available for this zone + products combination
     if (!result || result.noMethod || result.cost === null) {
@@ -260,7 +290,7 @@
       return;
     }
 
-    shippingCostEl.textContent = formatShippingCost(result);
+    shippingCostEl.textContent = isLocalPickup ? 'FREE' : formatShippingCost(result);
     breakdownEl.textContent    = result.breakdown || '';
     confirmNote.style.display  = result.needsConfirmation ? 'block' : 'none';
 
@@ -318,7 +348,9 @@
 
     const products = Cart.getProducts();
     const { correos, inpost } = calculateShippingOptions(products, selectedZone);
-    const result = selectedMethod === 'inpost' && inpost ? inpost : correos;
+    const result = selectedMethod === 'local-pickup'
+      ? localPickupResult()
+      : selectedMethod === 'inpost' && inpost ? inpost : correos;
 
     try {
       const res = await fetch('/api/checkout', {
@@ -329,7 +361,9 @@
           shippingCost: result.cost,
           zone: selectedZone,
           deliveryMethod: selectedMethod,
-          shippingLabel: selectedMethod === 'inpost'
+          shippingLabel: selectedMethod === 'local-pickup'
+            ? 'Local Pickup – El Palo, Málaga'
+            : selectedMethod === 'inpost'
             ? `Inpost pickup point — ${ZONE_LABELS[selectedZone]?.name}`
             : result.needsConfirmation ? 'Shipping (to be confirmed)' : `Shipping — ${result.breakdown}`,
         }),
