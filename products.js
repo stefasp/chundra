@@ -683,18 +683,20 @@ For indoor use only.`,
   },
 
   wounded: {
-    id: 'wounded', name: 'Wounded', subtitle: 'Work in progress', featured: true,
+    id: 'wounded', name: 'Wound', subtitle: 'Work in progress', featured: true,
     category: [], status: 'unavailable', wholesaleAvailable: false,
     materials: 'Ceramic',
-    description: `This piece is still a work in progress. It has been a very challenging piece to create, as it is really about my broken heart.
+    description: `This work is still a work in progress. It has been very difficult to create; the process of bringing it to life has been quite tumultuous.
 
-I lost my father and felt so incomplete, as if there was a huge void inside me. Something strange happened when I realized I had been avoiding facing the fact that I grew up without him. I was so full of resentment for the life I could never have, the one with a father, and for how that might have felt.
+I started with an image I had created to express how I felt after losing my father: incomplete, as if I had a huge void inside me.
 
-I'm actually grieving right now. I'm accepting how things turned out for us, and that we ended up apart. I'm accepting the process of letting him go.
+Something strange happened when I realized that I had been avoiding saying goodbye to him, accepting that he was gone, and had been absent for the last 28 years. I was filled with resentment for the life I never got to have, for never knowing what life with him might have been like, and for knowing that I would never truly get to know him.
 
-What was strange is that I made this bird appear on my shoulder. I realized that this image of myself with the void is about so much more than that. What shapes me is what I choose to do with it. It makes me feel so powerful to be able to build something beautiful, to say goodbye, to say, "I will always love you," knowing that it's true. To realize that something that hurts can also make you feel so alive.
+Through this process, I decided to create this work. And in doing so, I brought to light not only the "void" itself, but also something I was actually letting go of as I came to understand that mourning his loss meant saying goodbye: that bird on my shoulder. Perhaps the void was a nest all along.
 
-What we do with our loss, with our pain, with the love that cannot reach the destination it was meant for—that is not a void.`,
+I have often wondered whether painful experiences are good or bad. I suppose the answer is that you can grow through pain, if you're lucky and circumstances allow it, but above all, if you have the strength to grow where it hurts.
+
+Don't let what couldn't be, or what can no longer be, blind you to what can be.`,
     images: ['images/wonded-01.jpg', 'images/wonded-02.MOV'],
   },
 
