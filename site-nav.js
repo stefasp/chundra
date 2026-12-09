@@ -10,7 +10,7 @@
     <div class="site-nav-container">
       <div class="logo-container">
         <a href="/index.html" aria-label="Stefania Spangenberg — Work">
-          <img src="/images/logo.png" alt="Stefania Spangenberg Art gallery">
+          <img src="/images/logo-text.png" alt="Chundra — The art of Stefania Spangenberg">
         </a>
       </div>
       <nav aria-label="Main navigation">

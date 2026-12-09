@@ -19,7 +19,7 @@
 
 #pm-content {
   position: relative;
-  background: #EBE9D4;
+  background: #f2f2f2;
   width: 98%;
   max-width: 1200px;
   height: 92vh;
@@ -204,7 +204,7 @@
 
 /* Specs */
 #pm-specs {
-  border-top: 1px solid #d8d5c3;
+  border-top: 1px solid #ddd;
   padding-top: 0.7rem;
   display: flex;
   flex-direction: column;
@@ -216,7 +216,8 @@
 
 /* Shipping preview */
 #pm-shipping-block {
-  background: #f2f0e4;
+  background: #fefefe;
+  border: 1px solid #ddd;
   border-radius: 3px;
   padding: 0.8rem 1rem;
 }
@@ -233,6 +234,9 @@
   font-size: 0.9rem;
 }
 #pm-shipping-table td { padding: 0.22rem 0; color: #555; }
+#pm-shipping-table tr:not(:last-child) td {
+  border-bottom: 1px solid #ddd;
+}
 #pm-shipping-table td:last-child {
   text-align: right;
   font-weight: 600;
@@ -248,7 +252,15 @@
 }
 
 /* Actions */
-#pm-actions { margin-top: auto; padding-top: 0.5rem; }
+#pm-actions {
+  position: sticky;
+  bottom: -1.5rem;
+  z-index: 4;
+  margin-top: auto;
+  padding: 0.8rem 0.2rem;
+  border-top: 1px solid #ddd;
+  background: #f2f2f2;
+}
 #pm-cart-btn {
   cursor: pointer;
   font-size: 1rem;
@@ -322,7 +334,7 @@
   color: #444;
 }
 #pm-shipping-table-full tbody tr:not(:last-child) td {
-  border-bottom: 1px solid #e8e5d8;
+  border-bottom: 1px solid #ddd;
 }
 #pm-shipping-table-full td:last-child,
 #pm-shipping-table-full th:last-child {
@@ -332,4 +344,8 @@
 #pm-shipping-table-full td:last-child[data-na="true"] {
   color: #ccc;
   font-weight: 400;
+}
+
+#pm-shipping-table-inner tr:not(:last-child) td {
+  border-bottom: 1px solid #ddd;
 }

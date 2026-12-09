@@ -37,16 +37,19 @@ const PRODUCTS = {
   ariadna: {
     id: 'ariadna', name: 'Ariadna', subtitle: 'a quiet enigma', featured: true,
     category: ['guardians'], status: 'available', wholesaleAvailable: true,
+    collection: 'Becoming',
     price: 152, fragile: true,
     dims: { w: 17, h: 32.5, d: 16.5 },
     weight: 1.42, productionCost: 10, hoursWorked: 4, packingEfficiency: 0.62,
     materials: 'Mixed — ceramic, acrylic paint, textile, matte varnish',
     certificate: 'CH-CER-2026-006',
-    description: `Ariadna holds a mysterious, almost somber presence, yet she vibrates with color, with life. There is something luminous in her contrasts — in the dialogue between gold, floral textures, and the vivid interplay of turquoise and warm orange tones.
+    description: `Ariadna holds a mysterious, somewhat somber presence, yet vibrates with color and life. There is something luminous in her contrasts. She seems to stand at the threshold of something unresolved, as if facing a crossroads not entirely her own. And yet, she does not resist it. She embraces it, making it her own with grace and joy.
 
-She seems to stand at the threshold of something unresolved, as if facing a crossroads not entirely her own — something inherited, something ancient. And yet, she does not resist it. She resolves it quietly, with elegance.
+Ariadna is not forced into a direction; she builds her own path.
 
-Ariadna does not impose direction; she refines it. Her presence is light, almost floating, but carries a deep certainty. She reminds us that not all tensions must be broken — some are meant to be held, transformed, and woven into something precise, something beautiful.`,
+I have come to realize that we are part of a much bigger story, yet the fragment we are meant to contribute is entirely our own. We need to learn to recognize what belongs to us, what has been given to us, and what we choose to do with it.
+
+I see in Ariadna the determination to take ownership of one's life: to let go of what no longer feels right, to hold on to what we love, and to follow the things in which we have found meaning.`,
     images: [
       'images/ariadna-01.png',
       'images/ariadna-02.png',
@@ -60,17 +63,24 @@ Ariadna does not impose direction; she refines it. Her presence is light, almost
   zaira: {
     id: 'zaira', name: 'Zaira', subtitle: 'the wisdom of the flesh', featured: true,
     category: ['guardians'], status: 'available', wholesaleAvailable: true,
+    collection: 'Becoming',
     featuredImage: 'images/zaira-03.png',
     price: 167, fragile: true,
     dims: { w: 16, h: 21, d: 19 },
     weight: 0.96, productionCost: 14, hoursWorked: 7, packingEfficiency: 0.50,
     materials: 'Mixed — ceramic, acrylic paint, matte varnish',
     certificate: 'CH-CER-2026-008',
-    description: `Zaira seems to move guided by her gut feelings.
+    description: `We tend to value rational thinking above all else. Yet art often draws its knowledge from somewhere else. Something stored in the body finds its way out.
 
-We often say we should listen to our hearts, but I'm not sure that the heart is what truly tells us where to go. I believe direction might be somewhere deeper, more primitive — from the stomach, from the viscera, from that place where sensations live before they become emotions or words.
+You cannot create something meaningful by controlling every step of the process. You need to trust that you can know without knowing how you know: by listening rather than thinking, by paying attention to your gut feelings and to what your body tells you.
 
-Zaira calls us back to the flesh, to the awareness of our mortality, to a more vivid way of being. She invites us to awaken a quiet, humble wisdom.`,
+There is a fluid dialogue between what you imagine will happen, what actually happens, and what you choose to do with it. Mistakes can become beautiful gifts.
+
+We know far more than we think we know. Not everything we understand has been acquired through books, podcasts or external knowledge. Some of it is already within us, stored in the body, waiting to find its way into consciousness.
+
+Zaira moves guided by her gut feelings. I believe direction might come from somewhere deeper, more primitive: from the stomach, from the viscera, from that place where sensations live before they become emotions or words.
+
+Zaira calls us back to the flesh, to the awareness of our mortality, to a more vivid way of being. She invites us to awaken a deep and humble wisdom.`,
     images: [
       'images/zaira-01.png',
       'images/zaira-02.png',
@@ -79,6 +89,33 @@ Zaira calls us back to the flesh, to the awareness of our mortality, to a more v
       'images/zaira-05.png',
       'images/zaira-06.png',
       'images/zaira-07.png',
+      'images/zaira-08.png',
+    ],
+  },
+
+  moonlight: {
+    id: 'moonlight', name: 'Moonlight',
+    category: [], status: 'available', wholesaleAvailable: true,
+    collection: 'Becoming', featured: true,
+    price: 97, fragile: true,
+    dims: { w: 10.5, h: 17, d: 6.5 },
+    year: 2026,
+    weight: 0.35, packingEfficiency: 0,
+    materials: 'Air-dry clay, acrylic painting, metallic details',
+    certificate: 'CH-CER-2026-015',
+    description: `Everything started with this piece: becoming an artist, becoming a sculptor, and allowing myself to let go, to free myself from expectations and simply create what I had in my mind, completely free.
+
+There is an essential part of becoming that belongs to imagination and freedom. I've talked about inheritance, fears, looking deep within ourselves, and listening to our bodies. But there is something magical about life, about being human: our capacity for imagination.
+
+We owe so much to it. Every great leap forward begins with the ability to imagine what does not yet exist. Every dream we choose to pursue starts somewhere in our imagination.
+
+Dreaming, reaching beyond what seems possible, allowing ourselves to fly.
+
+Moonlight is what I created while dreaming of my own next big step.`,
+    images: [
+      'images/moonlight-01.png',
+      'images/moonlight-02.png',
+      'images/moonlight-03.png',
     ],
   },
 
@@ -133,69 +170,77 @@ Ritual: Includes a guided exercise to help reconnect with your femenine inner cy
 
   marina: {
     id: 'marina', name: 'Guardian Marina', subtitle: 'Facing challenges, fears and the weaker parts of oneself',
-    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true, featured: true,
     price: 85, fragile: true,
     dims: { w: 15, h: 19, d: 12.5 },
     weight: 1.0, productionCost: 10, hoursWorked: 3, packingEfficiency: 0.20,
     materials: 'Ceramic, glass and fabric',
     certificate: 'CH-CER-2025-004',
-    collection: 'Ritual Collection',
+    collection: 'Becoming',
     description: `Marina inhabits the deep waters, where calm and storm coexist.
 
-With her textures — waves, peaks, currents — she evokes the strength of what moves beneath, what is not always visible. With her blue stone as a beacon, she guards the mysteries of emotional flow and invites us to dive into the unknown without fear.
+Through her textures — waves, peaks and currents — she evokes the strength of what moves beneath the surface, what remains unseen. Her blue stone becomes a beacon, guarding the mysteries of emotional flow and inviting us to dive into the unknown without fear.
 
-Marina is the guardian of the hidden, of inner movement, of the transformative power of depth.
+We are infinite in our complexity. We will never fully know another person, not even ourselves. There is always something beneath the surface, something still unfolding, something that escapes our understanding.
 
-Ritual: Includes an exercise to help you face challenges or fears, connecting with a stronger, renewed version of yourself.`,
+Marina is at peace with this endless depth. She does not seek to unravel every mystery or reach a final understanding of herself. She embraces the unknown within her own being.`,
     images: ['images/marina-01.png', 'images/marina-02.png', 'images/marina-03.png', 'images/marina-04.png'],
   },
 
   salamanca: {
     id: 'salamanca', name: 'Guardian Salamanca', subtitle: 'Leaving behind inherited mandates',
-    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true, featured: true,
     price: 89, fragile: true,
     dims: { w: 16, h: 18.5, d: 13 },
     weight: 1.0, productionCost: 10, hoursWorked: 3, packingEfficiency: 0.20,
     materials: 'Ceramic, metal and fabric',
     certificate: 'CH-CER-2025-005',
-    collection: 'Ritual Collection',
-    description: `Salamanca is the guardian of transition and loyalty, a companion in processes of change and a protector during transformations. Her presence is earthy and warm, with an energy of rootedness and shelter. She represents the ancestral: her textures evoke caves, our origins, the inherited and the ancient.
+    collection: 'Becoming',
+    description: `Salamanca carries an earthy, warm presence, offering a sense of rootedness and shelter. She represents the ancestral: her textures evoke caves, our origins, the inherited and the ancient.
 
-Her companion, the threshold guardian, allows us to leave that cave, guides us, and builds a bridge toward the new. Together, they guard the portals of change and invite us to transform without losing our connection to what came before.
+Her companion, the Threshold Guardian, allows us to leave the cave, guides us across its boundaries and builds a bridge towards the new.
 
-Ritual: Includes an exercise inviting reflection on inherited mandates and consciously choosing what we want to continue.`,
+Together, they guard the portals of change, inviting us to transform without losing our connection to what came before us.
+
+Salamanca explores the delicate relationship between belonging and becoming: how we can move beyond the worlds we inherited without severing the roots that connect us to them.`,
     images: ['images/salamanca-01.png', 'images/salamanca-02.png', 'images/salamanca-03.png', 'images/salamanca-04.png'],
   },
 
   trina: {
     id: 'trina', name: 'Guardian Trina', subtitle: 'To find healing oportunities in what hurts',
-    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true, featured: true,
     price: 89, fragile: true,
     dims: { w: 10, h: 15, d: 10 },
     weight: 0.56, productionCost: 6, hoursWorked: 3, packingEfficiency: 0.20,
     materials: 'Ceramic and fabric',
     certificate: 'CH-CER-2025-003',
-    collection: 'Ritual Collection',
-    description: `Trina comes from the Latin Trinus, meaning "triple." Filled with wisdom, balance, and wholeness (body, mind, and spirit / past, present, and future / birth, life, and death). Delicate yet carrying inner strength — feminine, ancient, introspective.
+    collection: 'Becoming',
+    description: `Trina comes from the Latin *trinus*, meaning "triple". She embodies the idea of wholeness through threefold dimensions of existence: body, mind and spirit; past, present and future; birth, life and death.
 
-A guardian of the hidden, she watches in silence and supports processes of understanding and inner revelation. Calm but powerful, she protects dreams.
+Trina speaks of the integration of our different temporalities and dimensions. She reminds us that identity is not a photograph, but a continuous construction.
 
-Ritual: Includes an exercise to dialogue with the past and reconstruct it in a way that creates a positive impact, broadening our perspective.`,
+We are shaped by our past, but also by the ways in which we interpret it. We are what we are experiencing now, as well as the possibilities that have yet to exist.
+
+We are not fixed beings. We are constantly becoming.`,
     images: ['images/trina-01.png', 'images/trina-02.png', 'images/trina-03.png'],
   },
 
   amalia: {
     id: 'amalia', name: 'Guardian Amalia', subtitle: 'Awake your conscious messanger',
-    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true,
+    category: ['guardians','ritual'], status: 'available', wholesaleAvailable: true, featured: true,
     price: 189, fragile: true,
     dims: { w: 13, h: 38, d: 13 },
     weight: 1.45, productionCost: 10, hoursWorked: 7, packingEfficiency: 0.30,
     materials: 'Ceramic',
     certificate: 'CH-CER-2024-004',
-    collection: 'Ritual Collection',
-    description: `Amalia represents conscious serenity, the wisdom attained when we stop reacting and start observing. Her face conveys temperance, balance, and inner clarity. This piece invites you to pause, reconnect with calm, and remember that the deepest strength arises from lucid silence.
+    collection: 'Becoming',
+    description: `Amalia represents conscious serenity: the wisdom that emerges when we stop reacting and start observing.
 
-Includes a ritual to reconnect with the present and cultivate a kinder, more serene inner state, through the creation of a personal mantra to accompany your meditations.`,
+Her face conveys temperance, balance and inner clarity. Every thoughtful action and response begins with self-knowledge: with cultivating an awareness of what truly matters to us and understanding the values that guide our lives.
+
+I believe we can be fully present in the noise when we are equally capable of being fully present in silence.
+
+Amalia explores the relationship between awareness and action, reminding us that knowing ourselves is not a passive pursuit, but an ongoing practice that shapes the way we move through the world.`,
     images: ['images/amalia-01.png','images/amalia-02.png','images/amalia-03.png'],
   },
 
@@ -398,6 +443,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
     weight: 0.5, productionCost: 2.5, hoursWorked: 2, packingEfficiency: 0.25,
     materials: 'Ceramic, bright glaze, underglazes, textile.',
     collection: 'Somewhere in Greece',
+    certificate: 'CH-CER-2026-016',
     description: `A vibrant mural that blends Mediterranean aesthetics with autumnal colors, offering elegance and warmth. It is part of the "Somewhere in Greece" collection.`,
     images: [
       'images/mediterranean-autumn-snake-01.png',
@@ -418,6 +464,7 @@ Like a totem, it stands tall, carrying the weight of memories, of connections, o
     weight: 0.5, productionCost: 2.5, hoursWorked: 2, packingEfficiency: 0.25,
     materials: 'Ceramic, bright glaze, underglazes, textile.',
     collection: 'Somewhere in Greece',
+    certificate: 'CH-CER-2026-017',
     description: `A vibrant mural that blends Mediterranean aesthetics with autumnal colors, offering elegance and warmth. It is part of the "Somewhere in Greece" collection.`,
     images: [
       'images/mediterranean-autumn-01.png',
@@ -474,37 +521,37 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
   // ─── CUADROS ───────────────────────────────────────────────────
 
   thewalk: {
-    id: 'thewalk', name: 'The Walk', featured: true,
+    id: 'thewalk', name: 'Montains', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
     price: 79, fragile: false,
     dims: { w: 20, h: 20, d: 1.5 },
     weight: 0.3, productionCost: 3, hoursWorked: 4, framed: 'unframed', flatPackable: true,
     materials: 'Mixed media on canvas',
     certificate: 'CH-PAINT-2026-002',
-    collection: 'Faces on Canvas',
+    collection: 'The Trip',
     images: ['images/small-painting-thewalk-01.png','images/small-painting-thewalk-02.png','images/small-painting-thewalk-03.png','images/small-painting-thewalk-04.png','images/small-painting-thewalk-05.png','images/small-painting-thewalk-06.png'],
   },
   seaandforest: {
-    id: 'seaandforest', name: 'Sea and forest',
+    id: 'seaandforest', name: 'Sea and forest', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
     price: 79, fragile: false,
     dims: { w: 20, h: 20, d: 1.5 },
     weight: 0.3, productionCost: 3, hoursWorked: 4, framed: 'unframed', flatPackable: true,
     materials: 'Mixed media on canvas',
     certificate: 'CH-PAINT-2026-003',
-    collection: 'Faces on Canvas',
+    collection: 'The Trip',
     images: ['images/small-painting-seeandforest-01.png','images/small-painting-seeandforest-02.png','images/small-painting-seeandforest-03.png','images/small-painting-seeandforest-04.png','images/small-painting-seeandforest-05.png','images/small-painting-seeandforest-06.png'],
   },
 
   mistify: {
-    id: 'mistify', name: 'Mistify',
+    id: 'mistify', name: 'Mistify', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
     price: 79, fragile: false,
     dims: { w: 20, h: 20, d: 1.5 },
     weight: 0.3, productionCost: 3, hoursWorked: 4, framed: 'unframed', flatPackable: true,
     materials: 'Mixed media on canvas',
     certificate: 'CH-PAINT-2026-001',
-    collection: 'Faces on Canvas',
+    collection: 'The Trip',
     images: ['images/small-painting-mistify-01.png','images/small-painting-mistify-02.png','images/small-painting-mistify-03.png','images/small-painting-mistify-04.png'],
   },
 
@@ -540,6 +587,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     dimsFramed: { w: 41.5, h: 41.5, d: 1.5 },
     weight: 0.7, productionCost: 12, hoursWorked: 8, framed: 'framed', flatPackable: true,
     materials: 'Acrylic on wood',
+    collection: 'Broken wave',
     certificate: 'CH-PAINT-2020-001',
     shippingNote: 'Shipping to Europe and beyond: quote on request for non-Inpost destinations.',
     images: ['images/marea-01.png','images/marea-02.png','images/marea-03.png','images/pivot-06.png'],
@@ -553,6 +601,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     dimsFramed: { w: 41.5, h: 41.5, d: 1.5 },
     weight: 0.7, productionCost: 6, hoursWorked: 8, framed: 'framed', flatPackable: true,
     materials: 'Acrylic on wood',
+    collection: 'Broken wave',
     certificate: 'CH-PAINT-2021-001',
     shippingNote: 'Shipping to Europe and beyond: quote on request for non-Inpost destinations.',
     images: ['images/pivot-01.png','images/pivot-02.png','images/pivot-03.png','images/pivot-06.png'],
@@ -565,6 +614,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     dims: { w: 60, h: 40, d: 0.3 },
     weight: 0.7, productionCost: 4, hoursWorked: 9, framed: 'stretched canvas', flatPackable: true,
     materials: 'Acrylic on canvas',
+    collection: 'Broken wave',
     certificate: 'CH-PAINT-2023-001',
     shippingNote: 'Shipping to Europe and beyond: quote on request for non-Inpost destinations.',
     images: ['images/whispers-01.png'],
@@ -577,6 +627,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     dims: { w: 60, h: 40, d: 0.3 },
     weight: 1.25, productionCost: 4, hoursWorked: 11, framed: 'unframed', flatPackable: true,
     materials: 'Acrylic on canvas',
+    collection: 'Broken wave',
     certificate: 'CH-PAINT-2024-001',
     shippingNote: 'Shipping to Europe and beyond: quote on request for non-Inpost destinations.',
     images: ['images/horizons-01.png','images/horizons-02.png','images/horizons-05.png'],
@@ -602,6 +653,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     dims: { w: 90, h: 60, d: 0.1 },
     weight: 0.8, productionCost: 8, hoursWorked: 13, framed: 'stretched canvas',
     materials: 'Acrylic on canvas',
+    collection: 'Broken wave',
     certificate: 'CH-PAINT-2022-002',
     shippingNote: 'Shipping to Europe and beyond: quote on request for non-Inpost destinations.',
     images: ['images/confluence-01.png','images/confluence-02.png','images/confluence-03.png'],
@@ -630,7 +682,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     weight: 0.6, productionCost: 6, hoursWorked: 4.5, framed: 'framed', flatPackable: true,
     materials: 'Pencil and ink on paper 180 gsm',
     certificate: 'CH-DRAW-2020-001',
-    collection: 'Intertwined',
+    collection: 'Connected',
     images: ['images/dibujo-06.png'],
   },
 
@@ -643,7 +695,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     weight: 0.6, productionCost: 6, hoursWorked: 3.5, framed: 'framed', flatPackable: true,
     materials: 'Pencil and ink on paper 180 gsm',
     certificate: 'CH-DRAW-2020-003',
-    collection: 'Intertwined',
+    collection: 'Connected',
     images: ['images/dibujo-07.png'],
   },
 
@@ -656,25 +708,36 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
     weight: 0.5, productionCost: 4, hoursWorked: 3, framed: 'framed', flatPackable: true,
     materials: 'Pencil and ink on paper 80 gsm',
     certificate: 'CH-DRAW-2020-002',
-    collection: 'Intertwined',
+    collection: 'Connected',
     images: ['images/dibujo-02.png'],
   },
 
   // ─── NUEVOS ────────────────────────────────────────────────────
 
   newman: {
-    id: 'newman', name: 'A New Man', subtitle: 'guardian of inner space', featured: true,
+    id: 'newman', name: 'Fool of Me', subtitle: 'guardian of inner space', featured: true,
     category: ['guardians'], status: 'available', wholesaleAvailable: true,
+    collection: 'Becoming',
     price: 146, fragile: true,
     dims: { w: 16, h: 35, d: 18 },
     weight: 3.0, productionCost: 10, hoursWorked: 7, packingEfficiency: 0,
     materials: 'Ceramic, textile, acrylic details, semi-matte varnish',
     certificate: 'CH-CER-2026-007',
-    description: `A New Man reflects on the construction of masculinity in Western culture and imagines the possibility of another configuration of being. The figure appears rigid, pale and unfinished, yet opens to reveal an interior where plants and flowers emerge in vivid contrast.
+    description: `Fool of Me plays with the expression "full of me", turning it into a reflection on the absurdity of denying parts of ourselves in order to conform to an imposed identity.
 
-What happens when softness, vulnerability and inner life are suppressed in favor of performance, strength and protection? This work proposes that when this armor breaks, it is not the self that collapses, but a fiction. What appears through the crack is not purity or an essential truth, but space: space to listen, to transform, and to inhabit oneself with greater honesty.
+I have been representing human aspects through feminine figures. As a woman, I have always felt that the female body carries a secret, a hidden message waiting to be revealed. Yet the meanings we attach to gender are not inherent or fixed; they are constructed and passed down through culture.
 
-For indoor use only.`,
+Gender becomes part of our experience of being and becoming. We are full of different attributes, yet some have been denied, discouraged or taken away from us according to the identities we are expected to inhabit.
+
+I began this piece thinking about a man who breaks through those boundaries. It made sense to focus on masculinity because femininity has historically been diminished, and women have often been encouraged to adopt traditionally masculine attributes in order to gain recognition and validation.
+
+Men, on the other hand, have often been taught to reject or erase anything perceived as feminine within themselves.
+
+It is a painful contradiction, because the qualities labeled as feminine are neither lesser nor exclusive to women. They are profoundly human: sensitivity, vulnerability, tenderness, receptivity and emotional depth.
+
+Fool of Me explores the pain carried by men who have learned to deny these dimensions of themselves, and the possibility of becoming more whole by reclaiming what was never theirs to lose.
+
+Perhaps the real foolishness lies not in embracing all that we are, but in spending a lifetime rejecting parts of ourselves.`,
     images: [
       'images/newman-01.png','images/newman-02.png','images/newman-03.png',
       'images/newman-04.png','images/newman-05.png','images/newman-06.png',
@@ -685,6 +748,7 @@ For indoor use only.`,
   wounded: {
     id: 'wounded', name: 'Wound', subtitle: 'Work in progress', featured: true,
     category: [], status: 'unavailable', wholesaleAvailable: false,
+    collection: 'Unveil',
     materials: 'Ceramic',
     description: `This work is still a work in progress. It has been very difficult to create; the process of bringing it to life has been quite tumultuous.
 
@@ -703,6 +767,7 @@ Don't let what couldn't be, or what can no longer be, blind you to what can be.`
   'catch-my-breath': {
     id: 'catch-my-breath', name: 'Catch my breath', featured: true,
     category: [], status: 'unavailable', wholesaleAvailable: false,
+    collection: 'Unveil',
     materials: 'Ceramic and textile on wood canvas',
     dims: { w: 82, h: 65, d: 0 },
     price: 678,
@@ -716,7 +781,14 @@ But then I collapsed.
 I just needed to express what it felt like to be there: full of nothing, full of distractions, full of everything that wasn't me. It also felt so hard to simply be myself.
 
 But after this catharsis, I was able to see one of my deepest fears and greatest sources of pain. I'm so grateful I allowed myself to come out of that place and finally catch my breath.`,
-    images: ['images/consumer-01.jpg', 'images/consumer-02.JPG', 'images/consumer-03.mov'],
+    images: [
+      'images/catch-my-breath-01.png',
+      'images/catch-my-breath-02.png',
+      'images/catch-my-breath-03.png',
+      'images/catch-my-breath-04.png',
+      'images/catch-my-breath-05.png',
+    ],
+    video: 'images/consumer-03.mov',
   },
 
 
@@ -794,16 +866,19 @@ For indoor use only.`,
 };
 
 const PRICE_OVERRIDES = {
-  ariadna: 112,
+  ariadna: 126,
   zaira: 142,
   traveler: 116,
   lunar: 128,
   amalia: 138,
   bird: 36,
-  mistify: 79,
+  thewalk: 89,
+  seaandforest: 89,
+  mistify: 89,
   juana: 96,
   mara: 96,
   'open-wings': 72,
+  moonlight: 97,
   'mediterranean-autumn-01': 49,
   'mediterranean-autumn-02': 49,
   'melted-colors': 48,
@@ -831,7 +906,7 @@ Object.values(PRODUCTS).forEach(product => {
 const PRODUCT_ORDER = [
   'thewalk','bird','mistify',
   'candle-cat','candle-cat-blue','candle-freckles','gaze','heartandfox',
-  'ariadna','zaira','juana','mara','lunar','marina','salamanca','trina','amalia',
+  'ariadna','zaira','moonlight','juana','mara','lunar','marina','salamanca','trina','amalia',
   'carnival','traveler','gibran','totem',
   'wait','marea','pivot','whispers','horizons','encuentro','confluence','dreams',
   'newman','snake-heart-flam-1','night-owl','the-eye','bright-star-1','floral-dream-1','floral-dream-2','master','breathingdeeply','amazona',

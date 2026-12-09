@@ -87,7 +87,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     detailsEl.innerHTML = `
       <h3>${p.name}</h3>
-      ${p.subtitle ? `<p class="card-subtitle">${p.subtitle}</p>` : ''}
       <div class="card-specs">
         ${dimsStr ? `<p>${dimsStr}</p>` : ''}
         ${p.materials ? `<p>${p.materials}</p>` : ''}

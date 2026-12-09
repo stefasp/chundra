@@ -26,12 +26,12 @@
         <div id="pm-details">
           <p id="pm-category-label"></p>
           <h2 id="pm-title"></h2>
-          <p id="pm-subtitle"></p>
           <div id="pm-price-block"></div>
           <div id="pm-description"></div>
 
           <div id="pm-specs">
             <div class="pm-spec" id="pm-spec-materials"></div>
+            <div class="pm-spec" id="pm-spec-ritual"></div>
             <div class="pm-spec" id="pm-spec-collection"></div>
             <div class="pm-spec" id="pm-spec-cert"></div>
             <div class="pm-spec" id="pm-spec-dims"></div>
@@ -142,11 +142,8 @@
       .join(' · ');
     document.getElementById('pm-category-label').textContent = cats;
 
-    // Title & subtitle
+    // Title
     document.getElementById('pm-title').textContent = p.name;
-    const subEl = document.getElementById('pm-subtitle');
-    subEl.textContent = p.subtitle || '';
-    subEl.style.display = p.subtitle ? 'block' : 'none';
 
     // Price
     const pb = document.getElementById('pm-price-block');
@@ -177,6 +174,10 @@
 
     // Specs
     setSpec('pm-spec-materials', 'Materials', p.materials);
+
+    (p.category || []).includes('ritual')
+      ? setSpec('pm-spec-ritual', 'Ritual piece', 'includes a reflective exercise')
+      : hide('pm-spec-ritual');
 
     p.collection
       ? setSpec('pm-spec-collection', 'Collection', p.collection)
