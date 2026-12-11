@@ -1,7 +1,46 @@
+.work-hero {
+  display: grid;
+  width: min(100% - 48px, 1200px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 80px);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) 0 24px;
+}
+
+.work-hero-copy {
+  max-width: 540px;
+}
+
+.work-hero-title {
+  margin: 0 0 28px;
+  color: #444;
+  font-family: "Edu AU VIC WA NT Pre", cursive;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.work-hero-copy p {
+  margin: 0 0 1rem;
+  color: #555;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.work-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4;
+  object-fit: cover;
+}
+
 .work-page {
   width: min(100% - 48px, 1200px);
   margin: 0 auto;
-  padding: 48px 0 80px;
+  padding: 24px 0 80px;
 }
 
 .work-grid {
@@ -51,6 +90,10 @@
 
 .work-collection {
   margin-top: 72px;
+}
+
+#work-collections > .work-collection:first-child {
+  margin-top: 24px;
 }
 
 .work-collection-hero {
@@ -130,9 +173,21 @@
 }
 
 @media (max-width: 600px) {
+  .work-hero {
+    width: calc(100% - 32px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 0 16px;
+  }
+
+  .work-hero-title {
+    margin-bottom: 20px;
+    font-size: 2.4rem;
+  }
+
   .work-page {
     width: calc(100% - 32px);
-    padding: 24px 0 56px;
+    padding: 16px 0 56px;
   }
 
   .work-grid {

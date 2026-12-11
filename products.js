@@ -764,6 +764,30 @@ Don't let what couldn't be, or what can no longer be, blind you to what can be.`
     images: ['images/wonded-01.jpg', 'images/wonded-02.MOV'],
   },
 
+  bright: {
+    id: 'bright', name: 'bright', featured: true,
+    category: [], status: 'unavailable', wholesaleAvailable: false,
+    collection: 'Unveil',
+    description: `After creating *Catch My Breath*, I began thinking about the concept of lack, in the Lacanian sense, as a starting point for my next body of work.
+
+I felt a deep ambivalence towards it: sadness and gratitude.
+
+There is something profoundly unsettling about lack. It is difficult to name, immense, almost infinite. Perhaps that is precisely what makes it so distressing: the feeling that there is something missing that we cannot quite grasp, let alone fill.
+
+But I was also thinking about conversations I had had, and one thought in particular stayed with me. My brother once told me: *"Limits give us shape. For anything to exist, it needs boundaries."*
+
+We are not who we are despite our limits. In a way, we are who we are because of them.
+
+This made me feel grateful — not only for the boundaries that allow me to exist, but also for those that give shape to the people I love. They would not be who they are without their limitations, without the things they cannot give, perhaps even the things they cannot give themselves. Their shortcomings, their absences, their impossibilities are also part of what makes them unique.
+
+I began to think that love requires us to be imperfect. To love someone is also to love what they cannot give us, what remains unresolved, what will never be complete. It means embracing the other without expecting them to fill every absence.
+
+And then an image emerged: lack as a beautiful gesture. Not simply an absence or a wound, but something that gives us shape, something that makes us unmistakably ourselves.
+
+A particular kind of brightness.`,
+    images: ['images/bright-01.png', 'images/bright-02.png'],
+  },
+
   'catch-my-breath': {
     id: 'catch-my-breath', name: 'Catch my breath', featured: true,
     category: [], status: 'unavailable', wholesaleAvailable: false,

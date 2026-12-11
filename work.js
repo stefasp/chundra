@@ -6,7 +6,7 @@
     {
       title: 'Unveil',
       anchorId: 'collection-unveil',
-      productRows: [['catch-my-breath', 'wounded']],
+      productRows: [['catch-my-breath', 'wounded', 'bright']],
       paragraphs: [
         "The world finds countless ways to distract us, offering entertainment, things to buy, things to keep us busy. If you truly don't want to look inward, it's easy to avoid. But the price is very high.",
         'If you uncover your weaknesses, your limitations, your frustrations, every negative feeling you try to avoid, you will face a great storm, but it will pass, and that burden will lighten. You will change, life will feel different.',
@@ -15,10 +15,15 @@
     {
       title: 'Broken wave',
       productRows: [['marea', 'pivot'], ['horizons', 'whispers', 'confluence']],
+      paragraphs: [
+        'In this series of five acrylic paintings, I explored organic shapes, colour relationships and the textures created by moving paint across the surface. Using brushes, palette knives and even my fingers, I pushed and dragged the acrylic, allowing its traces to become part of the composition.',
+        'These sweeping marks of colour began to suggest intertwined forms, fragmented shapes spreading across the surface. They reminded me of the way water distorts what we see: the shifting image of a reflection, or the world viewed through the moving surface of the sea.',
+        'I became interested in this watery lens, in the way it breaks apart, stretches and rearranges familiar forms. I then introduced directional interventions into the compositions, creating a second, more disruptive visual reading — a tension between the fluid movement of the paint and the forces that interrupt it.',
+        'The result is a series of shifting landscapes, somewhere between abstraction and recognition, where forms seem to emerge, dissolve and reconnect.',
+      ],
     },
     {
       title: 'Becoming',
-      hero: 'images/serie-becoming.png',
       productRows: [
         ['salamanca', 'trina', 'marina'],
         ['amalia', 'zaira', 'ariadna'],
@@ -26,8 +31,8 @@
       ],
       tagline: 'An exploration of identity, contradiction and transformation.',
       paragraphs: [
-        'Becoming is a collection of sculptural works exploring the complexity of human existence and the continuous construction of identity.',
-        'Through figurative forms, textures and symbolic elements, the collection investigates the tensions between seemingly opposing dimensions of being: reason and instinct, strength and vulnerability, stillness and movement, inheritance and autonomy, the visible and the hidden.',
+        'Becoming is a serie of sculptural works exploring the complexity of human existence and the continuous construction of identity.',
+        'Through figurative forms, textures and symbolic elements, the serie investigates the tensions between seemingly opposing dimensions of being: reason and instinct, strength and vulnerability, stillness and movement, inheritance and autonomy, the visible and the hidden.',
         'Each figure embodies a different encounter between these forces, exploring how they coexist, shape one another and influence the ways in which we understand ourselves.',
         'The works also question the boundaries imposed by culture, inherited identities and the roles we learn to inhabit. They invite us to reconsider what we have accepted as part of ourselves, what we have been taught to reject, and what remains possible beyond those definitions.',
         'Rather than proposing fixed identities or ideal states of being, Becoming embraces the unfinished nature of human experience. It explores transformation not as a destination, but as an ongoing process of discovery, integration and reinvention.',
@@ -112,7 +117,7 @@
       const hero = document.createElement('img');
       hero.className = 'work-collection-hero';
       hero.src = collection.hero;
-      hero.alt = `${collection.title}, a collection by Stefania Spangenberg`;
+      hero.alt = `${collection.title}, a serie by Stefania Spangenberg`;
       hero.loading = 'lazy';
       section.appendChild(hero);
     }
