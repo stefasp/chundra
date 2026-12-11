@@ -5,6 +5,22 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+  const gallery = document.querySelector('.gallery');
+  if (gallery) {
+    const paintingCards = Array.from(gallery.querySelectorAll('.card[data-category~="paintings"]'));
+    const dreamsEcho = paintingCards.find(card => card.dataset.productId === 'dreams');
+    const orderedPaintings = paintingCards.filter(card => card !== dreamsEcho).reverse();
+    if (dreamsEcho) orderedPaintings.push(dreamsEcho);
+
+    // Replace painting cards in their existing slots so non-painting cards keep their order.
+    const slots = paintingCards.map(card => {
+      const slot = document.createComment('');
+      gallery.replaceChild(slot, card);
+      return slot;
+    });
+    slots.forEach((slot, index) => gallery.replaceChild(orderedPaintings[index], slot));
+  }
+
   // ── 1. Filter bar ─────────────────────────────────────────
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards      = document.querySelectorAll('.card[data-category]');

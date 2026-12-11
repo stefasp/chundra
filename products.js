@@ -676,7 +676,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
   'floral-dream-1': {
     id: 'floral-dream-1', name: 'Floral Dream 1', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
-    price: 120, fragile: false,
+    price: 198, fragile: false,
     dims: { w: 20, h: 27.5, d: 0 }, gsm: 180,
     dimsFramed: { w: 30, h: 40, d: 0 },
     weight: 0.6, productionCost: 6, hoursWorked: 4.5, framed: 'framed', flatPackable: true,
@@ -689,7 +689,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
   'floral-dream-2': {
     id: 'floral-dream-2', name: 'Floral Dream 2', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
-    price: 90, fragile: false,
+    price: 154, fragile: false,
     dims: { w: 20, h: 27.5, d: 0 }, gsm: 180,
     dimsFramed: { w: 30, h: 40, d: 0 },
     weight: 0.6, productionCost: 6, hoursWorked: 3.5, framed: 'framed', flatPackable: true,
@@ -702,7 +702,7 @@ Inspired by the richness of Mexican aesthetics, this piece balances bold colours
   master: {
     id: 'master', name: 'Master', featured: true,
     category: ['wallart'], status: 'available', wholesaleAvailable: true,
-    price: 70, fragile: false,
+    price: 98, fragile: false,
     dims: { w: 21, h: 14, d: 0 }, gsm: 80,
     dimsFramed: { w: 30.5, h: 22, d: 1.4 },
     weight: 0.5, productionCost: 4, hoursWorked: 3, framed: 'framed', flatPackable: true,
@@ -895,10 +895,10 @@ const PRICE_OVERRIDES = {
   traveler: 116,
   lunar: 128,
   amalia: 138,
-  bird: 36,
-  thewalk: 89,
+  bird: 58,
+  thewalk: 103,
   seaandforest: 89,
-  mistify: 89,
+  mistify: 103,
   juana: 96,
   mara: 96,
   'open-wings': 72,
@@ -907,10 +907,13 @@ const PRICE_OVERRIDES = {
   'mediterranean-autumn-02': 49,
   'melted-colors': 48,
   'night-owl': 42,
+  'night-forest': 75,
   gaze: 42,
   'sun-face': 106,
-  master: 72,
-  'floral-dream-2': 98,
+  dreams: 86,
+  master: 98,
+  'floral-dream-2': 154,
+  'floral-dream-1': 198,
 };
 
 Object.values(PRODUCTS).forEach(product => {
